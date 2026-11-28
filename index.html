@@ -728,7 +728,7 @@ var FAQ=[
 ["E se nel menù ho piatti con nomi di fantasia?","Li spieghi tu: scegli gli ingredienti da un elenco di oltre 2.000 alimenti oppure scrivi in due parole cosa contiene il piatto, e l'AI propone ingredienti e grammature da controllare. Lo strumento ti avvisa di ogni piatto ancora senza ricetta."],
 ["Va bene anche per gelaterie ed enoteche?","Sì. Marginalità lavora a ricette e porzioni (anche a peso, come il gelato) e gestisce bottiglie, calici e vendita da asporto con la sua IVA. AI Som consiglia vini anche al calice."]
 ];
-var faqEl=document.getElementById('faq');
+var faqEl=document.querySelector('div.faq'); /* l'id «faq» è anche sulla sezione: le domande vanno nel riquadro centrato */
 FAQ.forEach(function(f){
   var d=document.createElement('div');d.className='qitem';
   d.innerHTML='<button class="qq">'+f[0]+'<span class="pm">+</span></button><div class="qa"><p>'+f[1]+'</p></div>';
