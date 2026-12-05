@@ -74,11 +74,11 @@
 
   // ---- banner
   function banner() {
-    var css = '#aisom-consenso{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#1A1A1A;color:#EDE6DD;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;font:14px/1.5 "Plus Jakarta Sans",system-ui,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)}' +
-      '#aisom-consenso p{margin:0 0 12px}#aisom-consenso a{color:#E39AA4;text-decoration:underline}' +
+    var css = '#aisom-consenso{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#FFFFFF;color:#111111;border:0;border-radius:24px;padding:18px;font:14px/1.5 "Plus Jakarta Sans",system-ui,Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.16)}' +
+      '#aisom-consenso p{margin:0 0 12px;color:#111111}#aisom-consenso a{color:#B8323F;text-decoration:underline}' +
       '#aisom-consenso .b{display:flex;gap:10px;flex-wrap:wrap}#aisom-consenso button{flex:1 1 140px;min-height:44px;border-radius:999px;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}' +
-      '#aisom-consenso .si{background:#C43C4D;color:#fff;border:0}#aisom-consenso .no{background:transparent;color:#EDE6DD;border:1px solid rgba(255,255,255,.3)}' +
-      '#aisom-consenso button:focus-visible{outline:2px solid #E39AA4;outline-offset:2px}'
+      '#aisom-consenso .si{background:#B8323F;color:#fff;border:0}#aisom-consenso .no{background:#F4F3F1;color:#111111;border:0}' +
+      '#aisom-consenso button:focus-visible{outline:2px solid #111111;outline-offset:2px}'
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st)
     var d = document.createElement('div')
     d.id = 'aisom-consenso'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Consenso ai cookie')
