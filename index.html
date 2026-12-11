@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Som · Piattaforma per ristoranti: sommelier AI, menù digitale e food cost</title>
 <meta name="description" content="AI Som è la piattaforma per ristoranti, enoteche e bar: menù e carta digitali in 8 lingue, un sommelier AI che consiglia solo i vini della tua carta e Marginalità per il food cost. Un solo abbonamento: 39,90 € al mese.">
-<meta property="og:title" content="AI Som · Vendi più vino. Prezza ogni piatto sui costi veri.">
+<meta property="og:title" content="AI Som · Fai vendere più vino alla sala e calcola i prezzi dalle fatture">
 <meta property="og:description" content="Menù digitale in 8 lingue, sommelier AI sulla tua carta e calcolo del food cost dalle fatture. Un abbonamento, 39,90 € al mese.">
 <meta property="og:url" content="https://www.ai-som.it/">
 <meta property="og:type" content="website">
@@ -217,9 +217,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media(max-width:900px){.numeri,.tre{grid-template-columns:1fr}.numeri>div+div{border-left:none;border-top:1px solid var(--line)}}
 
 /* ===== MARGINALITÀ: schermata vera che si raddrizza allo scroll ===== */
-.mg{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .schermo{perspective:1600px}
-.schermo img{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:#fff;transform:rotateX(var(--rx,12deg)) rotateY(var(--ry,-9deg)) rotateZ(var(--rz,1deg)) scale(var(--sc,.95));will-change:transform;box-shadow:0 40px 80px -40px rgba(17,17,17,.25)}
+.schermo img{width:100%;height:auto;max-width:520px;margin:0 auto;display:block;border-radius:16px;border:1px solid var(--line);background:#fff;transform:translateY(var(--ty,0));opacity:var(--op,1);will-change:transform;box-shadow:0 30px 60px -36px rgba(17,17,17,.22)}
 .mg ol{list-style:none;margin-top:26px;border:1px solid var(--line);border-radius:var(--r);counter-reset:m}
 .mg li{padding:16px 18px;display:grid;grid-template-columns:28px 1fr;gap:8px;counter-increment:m}
 .mg li+li{border-top:1px solid var(--line)}
@@ -310,7 +310,7 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
   .scorri i,.modulo{animation:none}
-  .schermo img{transform:none}
+  .schermo img{transform:none;opacity:1}
   .barra span{transition:none}
 }
 </style>
@@ -341,8 +341,8 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
 
       <div class="passo on" data-passo="0">
         <span class="novita"><b>Nuovo</b> Marginalità ora è inclusa in AI Som</span>
-        <h1>Vendi più vino. <span class="cop">Prezza ogni piatto sui costi veri.</span></h1>
-        <p class="sub">AI Som è la piattaforma per ristoranti, enoteche e bar: menù e carta digitali in 8 lingue, un sommelier AI che consiglia solo i vini che hai in carta e il calcolo del food cost dalle tue fatture. Un solo abbonamento.</p>
+        <h1>Fai vendere più vino alla sala <span class="cop">e calcola i prezzi dalle fatture.</span></h1>
+        <p class="sub">Per ristoranti, enoteche e bar: menù e carta dei vini in 8 lingue sul QR del tavolo, un sommelier che propone solo le bottiglie che hai in carta e il food cost di ogni piatto letto dalle fatture dei fornitori.</p>
         <div class="cta">
           <a href="https://app.ai-som.it/prova" class="btn">Prova gratis <span class="fr">→</span></a>
           <a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn filo">Prenota una demo</a>
@@ -351,37 +351,36 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
       </div>
 
       <div class="passo" data-passo="1">
-        <span class="nn"><b>01</b>Menù e carta</span>
-        <h2>Il tuo menù, letto dall'AI e tradotto in 8 lingue.</h2>
-        <p class="d">Carichi un PDF, una foto o il link del menù che hai già: l'AI struttura piatti, prezzi e allergeni e prepara la carta dei vini, a bottiglia e al calice.</p>
-        <ul><li>Italiano, inglese, francese, tedesco, spagnolo, russo, cinese, arabo</li><li>Allergeni proposti dall'AI, confermati da te piatto per piatto</li><li>«Esaurito» con un tocco, senza ristampe</li></ul>
+        <span class="nn"><b>01</b>Menù</span>
+        <h2>Carichi il PDF del menù e lo ritrovi tradotto in 8 lingue.</h2>
+        <p class="d">Va bene anche una foto o il link del QR che usi oggi. Piatti, prezzi e allergeni vengono letti e messi in ordine; prima di salvare controlli tutto, e gli allergeni li confermi tu.</p>
+        <ul><li>Italiano, inglese, francese, tedesco, spagnolo, russo, cinese, arabo</li><li>Un piatto finito si segna «esaurito» dal telefono</li></ul>
       </div>
 
       <div class="passo" data-passo="2">
-        <span class="nn"><b>02</b>Sommelier AI</span>
-        <h2>Un sommelier a ogni tavolo, anche il sabato sera.</h2>
-        <p class="d">Il cliente inquadra il QR, indica cosa mangia e riceve in pochi secondi tre vini della tua carta, con i tuoi prezzi e la motivazione nella sua lingua.</p>
-        <ul><li>Solo vini che hai davvero in carta</li><li>Le regole di abbinamento sono nel codice, l'AI scrive le frasi</li><li>Il cameriere alle prime armi propone come un esperto</li></ul>
+        <span class="nn"><b>02</b>Carta dei vini</span>
+        <h2>Ogni etichetta ha la sua scheda, con i dati del disciplinare.</h2>
+        <p class="d">Dallo stesso PDF esce anche la carta: cantina, annata, prezzo a bottiglia e al calice. Uvaggio e tipologia arrivano dai disciplinari ufficiali; quando la fonte non copre un'etichetta, la scheda resta da controllare finché non la confermi tu.</p>
+        <ul><li>Profilo su dieci voci: struttura, freschezza, tannino…</li><li>Temperatura di servizio per ogni vino</li></ul>
       </div>
 
       <div class="passo" data-passo="3">
-        <span class="nn"><b>03</b>Schede vino</span>
-        <h2>Schede che partono dai disciplinari, non dalla fantasia.</h2>
-        <p class="d">Uvaggio, colore e tipologia vengono dai disciplinari ufficiali; gli aromi compaiono solo se verificati. Se la fonte non copre un vino, la scheda resta «da controllare» finché non la confermi tu.</p>
-        <ul><li>Profilo sensoriale su dieci voci</li><li>Temperatura e bicchiere di servizio</li><li>Ogni scheda dice da dove viene</li></ul>
+        <span class="nn"><b>03</b>Sommelier AI</span>
+        <h2>Ogni tavolo riceve il consiglio che darebbe il tuo sommelier.</h2>
+        <p class="d">Il cliente inquadra il QR, tocca i piatti che ordina e in pochi secondi vede tre bottiglie della tua carta, con il prezzo e il motivo dell'abbinamento nella sua lingua. Lo stesso consiglio lo usa il cameriere al tavolo.</p>
+        <ul><li>Propone solo vini presenti in carta, con i tuoi prezzi</li><li>Allergie e intolleranze non vengono salvate né inviate all'AI</li></ul>
       </div>
 
       <div class="passo" data-passo="4">
-        <span class="nn"><b>04</b>Marginalità</span>
-        <h2>Il prezzo giusto di ogni piatto, dalle tue fatture.</h2>
-        <p class="d">Fatture elettroniche XML (anche .p7m), PDF e foto diventano costi al chilo. Con affitto, bollette e personale calcola food cost massimo, prezzo minimo e prezzo per il margine che vuoi.</p>
-        <ul><li>Piatti, vini, calici, cocktail e gelato a peso</li><li>Vedi quando un fornitore alza i prezzi</li><li>Compreso nell'abbonamento AI Som</li></ul>
+        <span class="nn"><b>04</b>Abbinamenti</span>
+        <h2>Gli abbinamenti li controlli tu, piatto per piatto.</h2>
+        <p class="d">Per ogni piatto vedi quali vini propone il sommelier e con quali parole. Se un abbinamento non ti convince, correggi il testo o lo fai ricalcolare. La scelta parte dal profilo di ogni piatto e dalla scheda di ogni vino; l'AI scrive la spiegazione.</p>
       </div>
 
       <div class="passo" data-passo="5">
-        <span class="nn"><b>05</b>Report</span>
-        <h2>Decidi la carta con i dati, non a sensazione.</h2>
-        <p class="d">Vedi quali vini vengono cercati, scelti o ignorati, quali bottiglie restano ferme e cosa segnalano i clienti. Tutto nel pannello, da computer o telefono.</p>
+        <span class="nn"><b>05</b>Marginalità</span>
+        <h2>Quanto ti costa ogni piatto, letto dalle fatture dei fornitori.</h2>
+        <p class="d">Le fatture elettroniche XML (anche .p7m), i PDF e le foto diventano costi al chilo. Aggiungi affitto, bollette e personale e ottieni il food cost massimo, il prezzo minimo e il prezzo per il margine che vuoi.</p>
         <div class="cta"><a href="#moduli" class="btn nero">Guarda il pannello <span class="fr">↓</span></a></div>
       </div>
 
@@ -407,7 +406,7 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
   <div class="wrap">
     <div class="shead rv">
       <span class="label">La piattaforma</span>
-      <h2>Un pannello solo, tra sala e conti.</h2>
+      <h2>Menù, carta dei vini e food cost nello stesso pannello.</h2>
       <p>Il menù caricato una volta alimenta il sommelier, le traduzioni e il calcolo dei prezzi. Tocca le voci a sinistra.</p>
     </div>
     <div class="app rv" id="app">
@@ -493,7 +492,7 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
           <h3>Ordini dal tavolo</h3>
           <p class="sotto">Si accende locale per locale, in fase di avvio</p>
           <p class="t">Il cliente ordina dal telefono, il locale riceve, decide come servire il vino e stampa la comanda. Nome facoltativo, nessun account; i dati del tavolo si cancellano alla sua chiusura.</p>
-          <div style="margin-top:22px"><a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn nero">Chiedilo in una call <span class="fr">→</span></a></div>
+          <div style="margin-top:22px"><a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn nero">Chiedilo in videochiamata <span class="fr">→</span></a></div>
         </div>
       </div>
     </div>
@@ -505,8 +504,8 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
   <div class="wrap">
     <div class="shead rv">
       <span class="label">Perché adesso</span>
-      <h2>Il margine si perde in silenzio: in sala e nei conti.</h2>
-      <p>I numeri del settore sono pubblici e spiegano perché tanti locali lavorano tanto e guadagnano poco.</p>
+      <h2>Il vino vale un quinto dello scontrino, ma la carta si cambia meno di una volta l'anno.</h2>
+      <p>Sono i numeri dell'Osservatorio FIPE-UIV e dell'Ufficio studi FIPE.</p>
     </div>
     <div class="numeri rv">
       <div><div class="v num cop" data-conta="21" data-suf="%">21%</div><div class="l">dello scontrino è vino</div><p>12 miliardi l'anno nella ristorazione italiana, ma spesa e volumi sono in calo.</p><span class="f">Fonte: Osservatorio FIPE-UIV, aprile 2026</span></div>
@@ -514,9 +513,9 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
       <div><div class="v num" data-conta="14.7" data-pre="+" data-suf="%">+14,7%</div><div class="l">i listini in tre anni</div><p>Dal 2021 al 2024, meno dell'inflazione (+15,4%), mentre energia, personale e materie prime correvano.</p><span class="f">Fonte: FIPE, Rapporto Ristorazione 2025</span></div>
     </div>
     <div class="tre">
-      <div class="box rv"><h3>Vendere meglio</h3><p>Il vino ha il ricarico più alto e in sala nessuno ha il tempo di consigliarlo. È il lavoro del sommelier AI.</p></div>
-      <div class="box rv d1"><h3>Prezzare giusto</h3><p>Il «food cost per tre» non regge con questi costi fissi. I prezzi vanno rifatti sui costi veri.</p></div>
-      <div class="box rv d2"><h3>Con gli stessi dati</h3><p>Un solo menù, un solo accesso: quello che vendi e quanto ti lascia, nello stesso pannello.</p></div>
+      <div class="box rv"><h3>Vendere più vino</h3><p>Su bottiglie e calici il ricarico è il più alto del locale, ma il sabato sera nessuno ha tempo di consigliarli. Il sommelier AI lo fa a ogni tavolo.</p></div>
+      <div class="box rv d1"><h3>Fare i prezzi sui costi</h3><p>Moltiplicare per tre la materia prima non basta più con gli affitti, le bollette e gli stipendi di oggi. Marginalità li mette nel conto.</p></div>
+      <div class="box rv d2"><h3>Un menù caricato una volta</h3><p>Lo stesso menù serve al QR, alle traduzioni, al sommelier e al calcolo dei prezzi.</p></div>
     </div>
   </div>
 </section>
@@ -535,7 +534,7 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
       </ol>
       <div class="rv d2" style="margin-top:26px"><a href="https://app.ai-som.it/margini/demo" class="btn nero">Apri la demo di Marginalità <span class="fr">→</span></a></div>
     </div>
-    <div class="schermo rv" id="schermo"><img src="app-marginalita.png" alt="Marginalità: food cost massimo, costo per cliente, pareggio, utile stimato e costi fissi della trattoria d'esempio" width="1440" height="900" loading="lazy"></div>
+    <div class="schermo rv" id="schermo"><img src="img/app/marginalita-demo.webp" alt="Marginalità nella demo: food cost massimo 31%, ogni cliente costa 15,93 €, utile stimato 7.033 € al mese, costi fissi e prezzi da rivedere" width="1540" height="1820" loading="lazy"></div>
   </div>
 </section>
 
@@ -545,10 +544,10 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
     <div class="shead c rv">
       <span class="label">Provalo adesso</span>
       <h2>Due demo, nessuna registrazione.</h2>
-      <p>Il sommelier su una carta campione di vini italiani reali e Marginalità su una trattoria d'esempio.</p>
+      <p>Il sommelier sull'osteria di prova e Marginalità su una trattoria d'esempio.</p>
     </div>
     <div class="demo">
-      <a href="prova-sommelier.html" class="dcard box rv tilt"><span class="label">Sommelier AI</span><h3>Scegli i piatti, ricevi tre vini.</h3><p>L'abbinamento come lo vede il cliente al tavolo, in una delle 8 lingue.</p><span class="btn">Apri la demo <span class="fr">→</span></span></a>
+      <a href="prova-sommelier.html" class="dcard box rv tilt"><span class="label">Sommelier AI</span><h3>Ordina da un menù vero e guarda quale vino propone.</h3><p>Un'osteria di prova con 14 piatti e 24 vini: menù, carta e consigli sono quelli prodotti dall'app.</p><span class="btn">Apri la demo <span class="fr">→</span></span></a>
       <a href="https://app.ai-som.it/margini/demo" class="dcard box rv d1 tilt"><span class="label">Marginalità</span><h3>Cambia i costi, guarda i prezzi.</h3><p>Lo strumento vero su una trattoria inventata: i dati restano sul tuo dispositivo.</p><span class="btn nero">Apri Marginalità <span class="fr">→</span></span></a>
     </div>
   </div>
@@ -559,8 +558,8 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
   <div class="wrap">
     <div class="shead rv">
       <span class="label">Sicurezza e dati</span>
-      <h2>Scritto chiaro: dove vanno i dati, chi li tratta.</h2>
-      <p>Le stesse informazioni dell'informativa privacy, senza giri di parole.</p>
+      <h2>Dove finiscono i dati e chi li tratta.</h2>
+      <p>Le stesse informazioni dell'informativa privacy, in breve.</p>
     </div>
     <div class="dati">
       <div class="box rv">
@@ -591,7 +590,7 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
   <div class="wrap">
     <div class="shead c rv">
       <span class="label">Prezzi</span>
-      <h2>Un piano. Tutto compreso.</h2>
+      <h2>39,90 € al mese, con tutto dentro.</h2>
       <p>Sommelier, menù, carta, report e Marginalità in un solo abbonamento. Prezzi finali, senza IVA (regime forfettario).</p>
     </div>
     <div class="prezzi">
@@ -637,12 +636,12 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
   <div class="wrap">
     <div class="shead rv">
       <span class="label">Avvio</span>
-      <h2>Online in un pomeriggio. Nessuna competenza tecnica.</h2>
+      <h2>Dal PDF del menù al QR sul tavolo in un pomeriggio.</h2>
     </div>
     <div class="passi box rv">
       <div class="ps"><h3>Carichi menù e carta</h3><p>PDF, foto, Excel o il link del QR che hai già. L'AI struttura tutto e propone gli allergeni, che confermi tu.</p></div>
       <div class="ps"><h3>Metti il QR sui tavoli</h3><p>Con il tuo logo e i tuoi colori, oppure su un iPad in sala. Il cliente non scarica nulla.</p></div>
-      <div class="ps"><h3>Misuri e correggi</h3><p>Report del vino, segnalazioni dei clienti e prezzi calcolati da Marginalità, nello stesso pannello.</p></div>
+      <div class="ps"><h3>Guardi i numeri e cambi la carta</h3><p>Report del vino, segnalazioni dei clienti e prezzi calcolati da Marginalità, nello stesso pannello.</p></div>
     </div>
   </div>
 </section>
@@ -650,7 +649,7 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
 <!-- ============ FAQ ============ -->
 <section id="faq">
   <div class="wrap">
-    <div class="shead c rv"><span class="label">Domande frequenti</span><h2>Prima di decidere.</h2></div>
+    <div class="shead c rv"><span class="label">Domande frequenti</span><h2>Le domande che ci fanno più spesso.</h2></div>
     <div class="faq rv" id="faqlist"></div>
   </div>
 </section>
@@ -659,8 +658,8 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
 <section style="padding:0 0 112px">
   <div class="wrap">
     <div class="finale box rv">
-      <h2>Il prossimo sabato sera, un sommelier a ogni tavolo.</h2>
-      <p>Prova AI Som sul tuo menù e sulla tua carta. Se preferisci, te lo mostriamo in una call.</p>
+      <h2>Prova AI Som sul tuo menù prima del prossimo weekend.</h2>
+      <p>Servono il PDF del menù e la carta dei vini. Se preferisci, te lo mostriamo in videochiamata.</p>
       <div class="cta">
         <a href="https://app.ai-som.it/prova" class="btn">Prova gratis <span class="fr">→</span></a>
         <a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn nero">Prenota una demo</a>
@@ -735,7 +734,7 @@ if(!riduci&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 /* ===== SCHERMATA MARGINALITÀ: si raddrizza mentre entra ===== */
 (function(){var s=document.getElementById('schermo');if(!s||riduci)return;var img=s.querySelector('img');
   function up(){var r=s.getBoundingClientRect(),k=1-Math.min(1,Math.max(0,(r.top+r.height*.5-innerHeight*.5)/(innerHeight*.8)));
-    img.style.setProperty('--rx',(12*(1-k)).toFixed(2)+'deg');img.style.setProperty('--ry',(-9*(1-k)).toFixed(2)+'deg');img.style.setProperty('--rz',(1*(1-k)).toFixed(2)+'deg');img.style.setProperty('--sc',(.95+.05*k).toFixed(3))}
+    img.style.setProperty('--ty',(36*(1-k)).toFixed(1)+'px')}
   addEventListener('scroll',up,{passive:true});up()})();
 
 /* ===== PREZZO MENSILE / ANNUALE ===== */
@@ -747,7 +746,7 @@ if(!riduci&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 /* ===== RACCONTO DELLA PIATTAFORMA ===== */
 (function(){
   var passi=[].slice.call(document.querySelectorAll('.passo')),ind=document.getElementById('indice'),sez=document.getElementById('piattaforma'),scorri=document.getElementById('scorri');
-  var nomi=['Inizio','Menù e carta','Sommelier AI','Schede vino','Marginalità','Report'];
+  var nomi=['Inizio','Menù','Carta dei vini','Sommelier AI','Abbinamenti','Marginalità'];
   passi.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',nomi[i]);if(i===0)b.className='on';
     b.onclick=function(){var corsa=sez.offsetHeight-innerHeight;scrollTo({top:sez.offsetTop+corsa*(i+.5)/passi.length,behavior:riduci?'auto':'smooth'})};ind.appendChild(b)});
   var bot=[].slice.call(ind.children),cur=0;
@@ -759,7 +758,8 @@ if(!riduci&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   function senza3d(){stage.classList.add('no3d')}
   try{var t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl'))){senza3d();return}}catch(e){senza3d();return}
   document.fonts.ready.then(function(){return import('./js/scena-piattaforma.js')}).then(function(m){
-    if(!m.avviaScena({canvas:document.getElementById('scena3d'),sezione:sez}))senza3d();
+    var im=['menu','carta','sommelier','abbinamenti','marginalita'].map(function(n){return 'img/app/'+n+'.webp'});
+    if(!m.avviaScena({canvas:document.getElementById('scena3d'),sezione:sez,immagini:im}))senza3d();
   }).catch(senza3d);
 })();
 </script>
