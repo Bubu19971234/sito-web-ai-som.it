@@ -30,6 +30,7 @@ var AisomPunteggio = (() => {
   var punteggio_exports = {};
   __export(punteggio_exports, {
     PROTEINE: () => PROTEINE,
+    SCARTO_VARIETA: () => SCARTO_VARIETA,
     bonusGusto: () => bonusGusto,
     caratteristicheVino: () => caratteristicheVino,
     profiloPiattoValido: () => profiloPiattoValido,
@@ -211,6 +212,7 @@ var AisomPunteggio = (() => {
     }
     return { bonus: clamp(b, -12, 12), motivo: motivi.join("; ") || void 0 };
   }
+  const SCARTO_VARIETA = 5;
   function proponiVini(vini, piatti, gusto, quante = 3) {
     if (!vini.length || !piatti.length) return [];
     const valutate = vini.map((vino) => {
@@ -234,16 +236,18 @@ var AisomPunteggio = (() => {
     });
     const scelte = [];
     const perColore = /* @__PURE__ */ new Map();
-    for (const c of valutate) {
-      if (scelte.length >= quante) break;
-      const col = caratteristicheVino(c.vino).colore || "?";
-      if ((perColore.get(col) || 0) >= 2) continue;
-      scelte.push(c);
-      perColore.set(col, (perColore.get(col) || 0) + 1);
-    }
-    for (const c of valutate) {
-      if (scelte.length >= quante) break;
-      if (!scelte.includes(c)) scelte.push(c);
+    const coloreDi = (c) => caratteristicheVino(c.vino).colore || "?";
+    const pieno = (c) => (perColore.get(coloreDi(c)) || 0) >= 2;
+    const rimaste = [...valutate];
+    while (scelte.length < quante && rimaste.length) {
+      let scelta = rimaste[0];
+      if (pieno(scelta)) {
+        const altroColore = rimaste.find((c) => !pieno(c));
+        if (altroColore && scelta.punteggio - altroColore.punteggio <= SCARTO_VARIETA) scelta = altroColore;
+      }
+      scelte.push(scelta);
+      perColore.set(coloreDi(scelta), (perColore.get(coloreDi(scelta)) || 0) + 1);
+      rimaste.splice(rimaste.indexOf(scelta), 1);
     }
     return scelte;
   }
@@ -257,7 +261,6 @@ var AisomPunteggio = (() => {
   }
   return __toCommonJS(punteggio_exports);
 })();
-
 var P=AisomPunteggio;
 var VOCI=[['struttura','Struttura'],['freschezza','Freschezza'],['acidita','Acidità'],['sapidita','Sapidità'],['tannino','Tannino'],['grassezza','Grassezza'],['succulenza','Succulenza'],['persistenza','Persistenza'],['aromaticita','Aromaticità'],['equilibrio','Equilibrio']];
 var NOMECOL={BIANCO:'Bianco',ROSSO:'Rosso','ROSÈ':'Rosé',ROSE:'Rosé',BOLLICINE:'Bollicine'};
