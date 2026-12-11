@@ -2,792 +2,765 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Som · Il Sommelier Digitale e la Marginalità per Ristoranti</title>
-<meta name="description" content="AI Som — il sommelier digitale nel menù del tuo locale: il vino giusto per ogni cliente in 8 lingue. E con AI Som Margini il prezzo giusto di ogni piatto, calcolato sui tuoi costi veri. Prova le demo.">
-<meta property="og:title" content="AI Som — Il vino giusto per ogni cliente, dalla tua carta">
-<meta property="og:description" content="Il sommelier digitale nel menù del tuo locale: abbina il vino a ogni piatto, lo spiega e lo serve — nella lingua del cliente, solo tra i vini della tua carta.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Som · Piattaforma per ristoranti: sommelier AI, menù digitale e food cost</title>
+<meta name="description" content="AI Som è la piattaforma per ristoranti, enoteche e bar: menù e carta digitali in 8 lingue, un sommelier AI che consiglia solo i vini della tua carta e Marginalità per il food cost. Un solo abbonamento: 39,90 € al mese.">
+<meta property="og:title" content="AI Som · Vendi più vino. Prezza ogni piatto sui costi veri.">
+<meta property="og:description" content="Menù digitale in 8 lingue, sommelier AI sulla tua carta e calcolo del food cost dalle fatture. Un abbonamento, 39,90 € al mese.">
 <meta property="og:url" content="https://www.ai-som.it/">
-<link rel="canonical" href="https://www.ai-som.it/">
-<script src="analytics.js"></script>
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://www.ai-som.it/app-marginalita.png">
+<link rel="canonical" href="https://www.ai-som.it/">
+<meta name="theme-color" content="#FFFFFF">
+<script src="analytics.js"></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/three.module.min.js">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Som","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Piattaforma per la ristorazione: menù e carta vini digitali in 8 lingue, sommelier AI sulla carta del locale, calcolo del food cost e dei prezzi dalle fatture.","offers":[{"@type":"Offer","price":"39.90","priceCurrency":"EUR","description":"Abbonamento mensile, prezzo finale senza IVA (regime forfettario)"},{"@type":"Offer","price":"390","priceCurrency":"EUR","description":"Abbonamento annuale, prezzo finale senza IVA (regime forfettario)"}],"publisher":{"@type":"Organization","name":"Oluvida di Tinti Marco","email":"info@ai-som.it","url":"https://www.ai-som.it/"}}
+</script>
 <style>
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
-/* Identità AI Som (la stessa dell'app): fondo grigio caldo, card bianche molto arrotondate senza bordi, un solo accento rosso vino */
-:root{--bg:#F4F3F1;--surface:#FFFFFF;--soft:#E9E7E4;--ink:#111111;--mute:#6E6A66;--accent:#B8323F;--accent-dark:#872532;--gold:#C08A3E;--gold-soft:#EFE6D6;--gold-ink:#6B4A12;--line:rgba(17,17,17,.09);--tint:rgba(184,50,63,.08);--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);--shadow-up:0 2px 4px rgba(0,0,0,.05),0 16px 36px rgba(0,0,0,.08)}
+/* Aspetto del pannello AI Som (dicembre 2026), lo stesso di Marginalità e dell'accesso:
+   pagina bianca, riquadri con un filo di bordo e senza ombra, raggi a 16 px, numeri in riga con
+   separatori, tasto principale rosso vino a pillola, secondario nero, colonna laterale #F9F9F9.
+   Niente emoji. Il 3D è l'unico «effetto»: racconta il prodotto, non decora. */
+:root{--bg:#FFFFFF;--paper:#F7F7F8;--side:#F9F9F9;--ink:#111111;--ink2:#3A3632;--mute:#6E6A66;--line:rgba(0,0,0,.09);--line2:rgba(0,0,0,.14);
+  --accent:#B8323F;--accent-dark:#9E2A36;--tint:rgba(184,50,63,.07);--ok:#1E7A46;--gold:#C08A3E;--gold-soft:#F6EEDD;--gold-ink:#6B4A12;--r:16px;--ease:cubic-bezier(.22,.61,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,.serif{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.12}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .cop{color:var(--accent)}
-section{padding:90px 0}
-/* fascia alternata: un tono più scuro del fondo, le card restano bianche */
-.alt{background:var(--soft);--mute:#5F5B57}
-.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+section{padding:112px 0;position:relative;scroll-margin-top:64px}
+.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.label{display:block;font-size:13px;font-weight:600;color:var(--mute)}
 .muted{color:var(--mute)}
-.tr{transition:.3s cubic-bezier(.25,.46,.45,.94)}
-.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:15px 30px;border-radius:999px;transition:.3s cubic-bezier(.25,.46,.45,.94);font-size:15px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans'}
-.btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
-.btn-ghost{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
-.btn-ghost:hover{background:var(--surface);box-shadow:var(--shadow-up)}
-.shead{text-align:center;max-width:720px;margin:0 auto 54px}
-.shead h2{font-size:clamp(28px,4.4vw,46px);margin:12px 0 14px}
-.shead p{color:var(--mute);font-size:17px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(244,243,241,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-family:'Plus Jakarta Sans',serif;font-size:23px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.logo:before{content:'';display:inline-block;width:30px;height:30px;margin-right:10px;vertical-align:-7px;background:url(favicon.svg) center/contain no-repeat}
-.nlinks{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:600;color:var(--mute)}
-.nlinks a:hover{color:var(--ink)}
-.nlinks .btn,.nlinks .btn:hover{color:#fff}
-.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
-.burger span{width:24px;height:2px;background:var(--ink);display:block}
+/* tasti: come nell'app (rosso pieno per l'azione principale, nero per «Avanti», bordo per il resto) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{transform:scale(.98)}
+.btn.nero{background:var(--ink)}
+.btn.nero:hover{background:#2a2a2a}
+.btn.filo{background:var(--bg);color:var(--ink);border-color:var(--line2)}
+.btn.filo:hover{background:var(--paper)}
+.btn .fr{transition:transform .25s var(--ease)}
+.btn:hover .fr{transform:translateX(3px)}
+
+.shead{max-width:720px;margin:0 0 52px}
+.shead.c{text-align:center;margin-left:auto;margin-right:auto}
+.shead h2{font-size:clamp(30px,4.2vw,48px);margin:10px 0 14px}
+.shead p{color:var(--mute);font-size:18px}
+
+/* comparsa allo scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.07s}.rv.d2{transition-delay:.14s}.rv.d3{transition-delay:.21s}.rv.d4{transition-delay:.28s}
+
+/* NAV: barra chiara con filo sotto, come .ui-top */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding-top:env(safe-area-inset-top,0px);background:#fff;border-bottom:1px solid transparent;transition:border-color .25s}
+@supports (backdrop-filter:blur(1px)){nav{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}}
+nav.sc{border-bottom-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.nlinks{display:flex;gap:4px;align-items:center;font-size:14px;font-weight:500;color:var(--ink2)}
+.nlinks>a:not(.btn){padding:8px 12px;border-radius:8px;transition:background .2s}
+.nlinks>a:not(.btn):hover{background:rgba(0,0,0,.05)}
+.nlinks .btn{padding:9px 18px;font-size:14px;margin-left:8px}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:10px}
+.burger span{width:22px;height:2px;background:var(--ink);display:block}
 .drawer{display:none}
-@media(max-width:820px){
-  .nlinks{display:none}
-  .burger{display:flex}
-  .drawer{display:none;position:fixed;inset:66px 0 0;background:var(--bg);z-index:99;flex-direction:column;padding:30px 22px;gap:6px}
+@media(max-width:900px){
+  .nlinks{display:none}.burger{display:flex}
+  .drawer{display:none;position:fixed;inset:calc(64px + env(safe-area-inset-top,0px)) 0 0;background:var(--bg);z-index:99;flex-direction:column;padding:12px 24px 24px;overflow:auto}
   .drawer.open{display:flex}
-  .drawer a{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:600}
+  .drawer a:not(.btn){padding:15px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:600}
+  .drawer .btn{margin-top:20px}
 }
-main{padding-top:66px}
 
-/* HERO */
-.hero{padding:78px 0 40px;text-align:center;position:relative}
-.hero:before{content:'';position:absolute;top:-70px;left:50%;transform:translateX(-50%);width:760px;max-width:92vw;height:440px;background:radial-gradient(ellipse at center,rgba(184,50,63,.09),transparent 70%);pointer-events:none;z-index:-1}
-.trustline{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin:0 auto 28px;font-size:13.5px;color:var(--mute);max-width:660px}
-.trustline b{color:var(--ink);font-weight:700}
-.badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;margin-bottom:24px}
-.dot{width:9px;height:9px;border-radius:50%;background:#2FB866;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,184,102,.55)}70%{box-shadow:0 0 0 9px rgba(47,184,102,0)}100%{box-shadow:0 0 0 0 rgba(47,184,102,0)}}
-.hero h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.035em;max-width:920px;margin:0 auto 20px}
-.hero .sub{font-size:clamp(16px,2.4vw,21px);color:var(--mute);max-width:680px;margin:0 auto 16px}
-.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.proof{margin-top:26px;color:var(--mute);font-size:14px}
-.heroimg{margin:50px auto 0;max-width:900px}
-.heroimg img{width:100%;border-radius:24px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 30px 70px rgba(17,17,17,.12)}
+/* ===== PIATTAFORMA 3D (apertura + racconto a scroll) ===== */
+#piattaforma{padding:0;height:620vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.stage:after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+#scena3d{position:absolute;top:0;right:0;width:60%;height:100%;display:block;touch-action:pan-y}
+.fallback3d{display:none;position:absolute;right:4%;top:50%;transform:translateY(-50%);width:52%;border-radius:var(--r);border:1px solid var(--line)}
+.no3d #scena3d{display:none}.no3d .fallback3d{display:block}
+.racconto{position:absolute;inset:0;pointer-events:none}
+.racconto .wrap{position:relative;height:100%}
+.passo{position:absolute;left:24px;top:50%;width:min(500px,42%);transform:translateY(-44%);opacity:0;visibility:hidden;transition:opacity .55s var(--ease),transform .55s var(--ease),visibility 0s .55s}
+.passo.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .55s var(--ease),transform .55s var(--ease),visibility 0s}
+.passo.on *{pointer-events:auto}
+.passo h1{font-size:clamp(40px,5.2vw,68px);margin:18px 0 18px;letter-spacing:-.035em;font-weight:800}
+.passo h1 .cop{display:block}
+.passo .sub{font-size:clamp(16px,1.45vw,18.5px);color:var(--mute)}
+.passo .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.passo .note{margin-top:18px;font-size:13.5px;color:var(--mute)}
+.passo .note b{color:var(--ink);font-weight:700}
+.passo .nn{font-size:13px;font-weight:600;color:var(--mute)}
+.passo .nn b{color:var(--accent);font-weight:700;margin-right:6px}
+.passo h2{font-size:clamp(30px,3.4vw,44px);margin:10px 0 14px}
+.passo p.d{font-size:17px;color:var(--ink2)}
+.passo ul{list-style:none;margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.passo li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink2);padding:12px 16px}
+.passo li+li{border-top:1px solid var(--line)}
+.passo li:before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.novita{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;padding:6px 14px 6px 8px;color:var(--ink2);background:var(--bg)}
+.novita b{background:var(--tint);color:var(--accent);font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.indice{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
+.indice button{width:8px;height:8px;border-radius:999px;border:none;background:rgba(0,0,0,.16);cursor:pointer;transition:.3s var(--ease);padding:0}
+.indice button.on{height:24px;background:var(--ink)}
+.scorri{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
+.scorri i{width:1px;height:34px;background:linear-gradient(var(--mute),transparent);animation:scorri 2s infinite}
+@keyframes scorri{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:900px){
+  #piattaforma{height:640vh}
+  #scena3d{width:100%;height:56%;top:auto;bottom:0}
+  .fallback3d{width:90%;right:5%;top:auto;bottom:6%;transform:none}
+  .passo{left:24px;right:24px;width:auto;top:calc(80px + env(safe-area-inset-top,0px));transform:translateY(10px)}
+  .passo.on{transform:none}
+  .passo h1{font-size:clamp(34px,9.6vw,46px);margin:14px 0 12px}
+  .passo h2{font-size:clamp(26px,7vw,34px);margin:8px 0 10px}
+  .passo .sub,.passo p.d{font-size:15.5px}
+  .passo ul,.passo .note{display:none}
+  .passo .cta{margin-top:18px}
+  .indice{right:auto;left:50%;top:auto;bottom:20px;transform:translateX(-50%);flex-direction:row}
+  .indice button.on{height:8px;width:24px}
+  .scorri{display:none}
+}
+@media(max-height:640px) and (max-width:900px){.passo .sub,.passo p.d{display:none}}
 
-/* GRID HELPERS */
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-@media(max-width:900px){.g4,.g3{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.g4,.g3,.g2{grid-template-columns:1fr}}
-.card{background:var(--surface);border-radius:24px;padding:26px;box-shadow:var(--shadow);transition:.3s cubic-bezier(.25,.46,.45,.94)}
-.card:hover{box-shadow:var(--shadow-up);transform:translateY(-4px)}
-.card.hi,.card.hi:hover{box-shadow:0 0 0 2px var(--accent),var(--shadow)}
-.card .ico{font-size:30px;margin-bottom:12px}
-.card h3{font-size:20px;margin-bottom:8px}
-.card p{color:var(--mute);font-size:15px}
+/* ===== RIGA DEI VALORI (come la striscia di Marginalità) ===== */
+.riga{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.riga>div{padding:20px 22px;font-size:13.5px;color:var(--mute);line-height:1.45}
+.riga>div+div{border-left:1px solid var(--line)}
+.riga b{display:block;color:var(--ink);font-size:17px;font-weight:700;margin-bottom:2px;letter-spacing:-.01em}
+.fiducia{padding:40px 0}
+@media(max-width:900px){.riga{grid-template-columns:1fr 1fr}.riga>div+div{border-left:none}.riga>div{border-top:1px solid var(--line)}.riga>div:nth-child(-n+2){border-top:none}.riga>div:nth-child(even){border-left:1px solid var(--line)}.riga>div:last-child{grid-column:1/-1;border-left:none}}
 
-/* PROBLEMA solution box */
-.solbox{margin-top:32px;background:var(--gold-soft);border-radius:28px;padding:38px}
-.solbox h3{font-size:26px;margin-bottom:18px}
-.solbox ul{list-style:none}
-.solbox li{padding:8px 0 8px 30px;position:relative;color:var(--ink)}
-.solbox li:before{content:'→';position:absolute;left:0;color:var(--accent);font-weight:700}
+/* ===== MODULI: app finta con colonna laterale e schede ===== */
+.app{display:grid;grid-template-columns:240px 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.app aside{background:var(--side);border-right:1px solid rgba(0,0,0,.07);padding:18px 12px}
+.app aside .marchio{padding:2px 12px 16px;font-weight:700}
+.app aside .gr{padding:14px 12px 6px;font-size:13px;color:var(--mute)}
+.app aside button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:inherit;font-size:14.5px;color:var(--ink2);background:none;border:none;padding:9px 12px;border-radius:8px;cursor:pointer;transition:background .2s}
+.app aside button:hover{background:rgba(0,0,0,.04)}
+.app aside button.on{background:rgba(0,0,0,.07);color:var(--ink);font-weight:600}
+.app aside button i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.app aside button i.g{background:var(--gold)}
+.app .corpo{padding:34px 40px 40px;min-height:520px;position:relative}
+.modulo{display:none;animation:entra .45s var(--ease)}
+.modulo.on{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modulo .stato{font-size:13px;color:var(--ok);font-weight:600}
+.modulo h3{font-size:30px;margin:8px 0 4px}
+.modulo .sotto{color:var(--mute);font-size:15px;margin-bottom:24px}
+.modulo p.t{color:var(--ink2);font-size:16px;max-width:620px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);margin-top:24px}
+.kpi>div{padding:16px 18px}
+.kpi>div+div{border-left:1px solid var(--line)}
+.kpi .k{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:2px 0}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+.elenco{border:1px solid var(--line);border-radius:var(--r);margin-top:18px}
+.elenco>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;font-size:15px}
+.elenco>div+div{border-top:1px solid var(--line)}
+.elenco small{display:block;font-size:13px;color:var(--mute)}
+.elenco .p{font-weight:700;white-space:nowrap;text-align:right}
+.elenco .p em{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:var(--mute)}
+.puntino{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink2);margin:6px 6px 0 0}
+.chip.ok{color:var(--ok);background:rgba(30,122,70,.06);border-color:rgba(30,122,70,.18)}
+.barra{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:14px 0 10px}
+.barra span{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease)}
+.modulo.on .barra span{transform:scaleX(1)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legenda b{color:var(--ink);font-weight:600}
+.dots{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:18px}
+.dots div{display:flex;justify-content:space-between;align-items:center;font-size:14.5px}
+.dots span{display:inline-flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#E2DFDB}
+.dots i.p{background:var(--accent)}
+.lingue{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lingue span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.lingue span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .app aside{border-right:none;border-bottom:1px solid rgba(0,0,0,.07);display:flex;gap:4px;overflow-x:auto;padding:10px;scrollbar-width:none}
+  .app aside .marchio,.app aside .gr{display:none}
+  .app aside button{white-space:nowrap;width:auto;flex:none}
+  .app aside button i{display:none}
+  .app .corpo{padding:24px 20px 28px;min-height:0}
+  .kpi{grid-template-columns:1fr 1fr}.kpi>div:nth-child(3){border-left:none}.kpi>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .dots{grid-template-columns:1fr}
+  .modulo h3{font-size:24px}
+}
 
-/* NUMERI */
-.num{text-align:center}
-.num .big{font-family:'Plus Jakarta Sans',serif;font-size:clamp(44px,7vw,68px);font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1}
-.num .lab{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin:8px 0 12px;font-weight:700}
-.num p{font-size:14px;color:var(--mute)}
-.num .src{font-size:11px;color:var(--mute);margin-top:10px}
+/* ===== NUMERI DEL SETTORE ===== */
+.numeri{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.numeri>div{padding:28px}
+.numeri>div+div{border-left:1px solid var(--line)}
+.numeri .v{font-size:clamp(40px,4.6vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.numeri .l{font-weight:700;margin:12px 0 6px}
+.numeri p{font-size:14.5px;color:var(--mute)}
+.numeri .f{display:block;margin-top:14px;font-size:12px;color:var(--mute)}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.tre>div{padding:24px 26px}
+.tre h3{font-size:18px;margin-bottom:6px}
+.tre p{font-size:15px;color:var(--mute)}
+@media(max-width:900px){.numeri,.tre{grid-template-columns:1fr}.numeri>div+div{border-left:none;border-top:1px solid var(--line)}}
 
-.g2n{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;margin:0 auto}@media(max-width:700px){.g2n{grid-template-columns:1fr}}
-/* DEMO */
-.demo{background:var(--soft);--mute:#5F5B57}
-.demobox{max-width:860px;margin:0 auto;background:var(--surface);border-radius:28px;box-shadow:var(--shadow);padding:26px;position:relative}
-.langbtn{position:absolute;top:18px;right:18px}
-.langtrig{background:var(--bg);border:0;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;display:flex;gap:8px;align-items:center}
-.langmenu{display:none;position:absolute;top:46px;right:0;background:var(--surface);box-shadow:var(--shadow-up);border-radius:16px;padding:6px;z-index:5;min-width:170px}
-.langmenu.open{display:block}
-.langmenu button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:none;color:var(--ink);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:14px;text-align:left}
-.langmenu button:hover{background:var(--bg)}
-.dprompt{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:14px 0 12px}
-.dinput{width:100%;background:var(--bg);border:0;border-radius:16px;padding:15px 16px;color:var(--ink);font-size:16px;outline:none;font-family:'Plus Jakarta Sans'}
-.dinput:focus{background:var(--surface);box-shadow:0 0 0 2px var(--ink)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.chip{background:var(--bg);border:0;color:var(--ink);font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;transition:.2s}
-.chip:hover{background:var(--ink);color:#fff}
-.dbtn{width:100%;margin-top:6px}
-.loader{text-align:center;padding:40px 0}
-.dots{display:inline-flex;gap:6px;margin-bottom:14px}
-.dots span{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:aiDot 1.2s infinite ease-in-out}
-.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
-@keyframes aiDot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
-.results{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
-@media(max-width:700px){.results{grid-template-columns:1fr}}
-.wcard{background:var(--bg);border-radius:20px;padding:22px;opacity:0;transform:translateY(14px);animation:cardIn .45s forwards}
-@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
-.wcard h3{font-size:20px}
-.wcard .wsub{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);margin:3px 0 12px}
-.wmatch{float:right;background:var(--tint);color:var(--accent);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
-.wlbl{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);display:block;margin:12px 0 4px}
-.wtxt{font-size:14px;color:var(--mute)}
-.prof{background:var(--surface);border-radius:14px;padding:12px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
-.prow{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.prow .pn{font-size:11px;color:var(--mute)}
-.balls{display:flex;gap:3px}
-.ball{width:9px;height:9px;border-radius:50%;border:1px solid #C9C5C0;background:transparent;transition:.25s}
-.wtip{font-style:italic;font-size:13px;color:var(--mute);margin-top:12px}
-.wprice{font-family:'Plus Jakarta Sans',serif;color:var(--ink);font-weight:700;margin-top:8px}
-.disc{text-align:center;color:var(--mute);font-size:12px;margin-top:22px;max-width:620px;margin-left:auto;margin-right:auto}
+/* ===== MARGINALITÀ: schermata vera che si raddrizza allo scroll ===== */
+.mg{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
+.schermo{perspective:1600px}
+.schermo img{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:#fff;transform:rotateX(var(--rx,12deg)) rotateY(var(--ry,-9deg)) rotateZ(var(--rz,1deg)) scale(var(--sc,.95));will-change:transform;box-shadow:0 40px 80px -40px rgba(17,17,17,.25)}
+.mg ol{list-style:none;margin-top:26px;border:1px solid var(--line);border-radius:var(--r);counter-reset:m}
+.mg li{padding:16px 18px;display:grid;grid-template-columns:28px 1fr;gap:8px;counter-increment:m}
+.mg li+li{border-top:1px solid var(--line)}
+.mg li:before{content:counter(m);font-size:13px;font-weight:700;color:var(--accent);padding-top:1px}
+.mg li b{display:block;font-weight:700}
+.mg li span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.mg{grid-template-columns:1fr}}
 
-/* SHOWCASE images */
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:820px){.shots{grid-template-columns:1fr}}
-.shot img{width:100%;border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--line),var(--shadow);display:block}
-.shot p{font-size:13px;color:var(--mute);margin-top:10px;text-align:center}
-/* righe feature con screenshot reali (reveal allo scorrimento) */
-.featrow{display:grid;grid-template-columns:1fr 1.35fr;gap:38px;align-items:center;margin-top:44px}
-.featrow.rev .feattext{order:2}.featrow.rev .featimg{order:1}
-.feattext h3{font-size:26px;margin:10px 0 12px}
-.feattext p{color:var(--mute);font-size:15.5px;line-height:1.65}
-.featimg img{width:100%;border-radius:20px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(17,17,17,.10);display:block}
-@media(max-width:820px){.featrow{grid-template-columns:1fr;gap:18px}.featrow.rev .feattext{order:1}.featrow.rev .featimg{order:2}}
+/* ===== DEMO ===== */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dcard{padding:32px;display:flex;flex-direction:column;gap:12px;min-height:260px;transition:border-color .25s,transform .45s var(--ease);transform-style:preserve-3d}
+.dcard:hover{border-color:var(--line2)}
+.dcard h3{font-size:26px}
+.dcard p{color:var(--mute)}
+.dcard .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
 
-/* STEPS */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-.step .n{font-family:'Plus Jakarta Sans',serif;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px;font-weight:800}
-.step h3{font-size:21px;margin:12px 0 8px}
-.step p{color:var(--mute);font-size:15px}
+/* ===== SICUREZZA E DATI ===== */
+.dati{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dati>div{padding:26px 28px}
+.dati h3{font-size:18px;margin-bottom:6px}
+.tab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
+.tab td{padding:12px 0;border-top:1px solid var(--line);vertical-align:top}
+.tab td:first-child{font-weight:600;width:36%;padding-right:12px}
+.tab td:last-child{color:var(--mute)}
+@media(max-width:900px){.dati{grid-template-columns:1fr}}
 
-/* TABS scenari */
-.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
-.tab{background:var(--surface);border:0;box-shadow:var(--shadow);color:var(--ink);padding:10px 20px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit}
-.tab.active{background:var(--ink);color:#fff;font-weight:700}
-.tabpane{display:none;background:var(--surface);border-radius:28px;box-shadow:var(--shadow);padding:34px;max-width:840px;margin:0 auto}
-.tabpane.active{display:block}
-.tabpane h3{font-size:24px;margin-bottom:10px}
-.tabpane ul{list-style:none;margin-top:14px}
-.tabpane li{padding:7px 0 7px 26px;position:relative;color:var(--ink)}
-.tabpane li:before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:800}
+/* ===== PREZZI ===== */
+.prezzi{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:stretch}
+.piano{padding:36px;transition:transform .45s var(--ease);transform-style:preserve-3d;border-color:var(--line2)}
+.piano .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.piano h3{font-size:26px}
+.periodo{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.periodo button{border:none;background:none;font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;color:var(--mute)}
+.periodo button.on{background:var(--ink);color:#fff}
+.prezzo{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prezzo .v{font-size:60px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.prezzo .u{color:var(--mute);font-weight:500}
+.risp{display:inline-block;font-size:13px;font-weight:600;color:var(--ok)}
+.piano ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;margin:24px 0 28px;overflow:hidden}
+.piano li{display:flex;align-items:center;gap:10px;font-size:14.5px;padding:11px 14px;border-top:1px solid var(--line)}
+.piano li:nth-child(-n+2){border-top:none}
+.piano li:nth-child(even){border-left:1px solid var(--line)}
+.piano li:before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.piano .azioni{display:flex;gap:10px;flex-wrap:wrap}
+.piano .fine{margin-top:18px;font-size:13px;color:var(--mute)}
+.gruppi{padding:36px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+.gruppi h3{font-size:26px}
+.gruppi p{color:var(--ink2);font-size:15.5px}
+.gruppi .onesto{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mute)}
+.gruppi .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:900px){.prezzi{grid-template-columns:1fr}.piano ul{grid-template-columns:1fr}.piano li:nth-child(2){border-top:1px solid var(--line)}.piano li:nth-child(even){border-left:none}.piano,.gruppi{padding:26px}.prezzo .v{font-size:50px}}
 
-/* SOCIAL PROOF */
-.quote{max-width:760px;margin:0 auto;text-align:center;background:var(--surface);border-radius:28px;box-shadow:var(--shadow);padding:48px 38px}
-.quote .q{font-family:'Plus Jakarta Sans',serif;font-size:clamp(22px,3.4vw,30px);line-height:1.35;color:var(--ink)}
-.quote .by{color:var(--accent);margin-top:18px;font-size:15px}
-.counter{text-align:center;margin-top:26px;font-size:18px;color:var(--ink)}
+/* ===== AVVIO ===== */
+.passi{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);counter-reset:p}
+.ps{padding:28px;counter-increment:p}
+.ps+.ps{border-left:1px solid var(--line)}
+.ps:before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.ps h3{font-size:19px;margin:16px 0 6px}
+.ps p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.passi{grid-template-columns:1fr}.ps+.ps{border-left:none;border-top:1px solid var(--line)}}
 
-/* LINGUE */
-.flags{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:15px}
-.flagb{background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:9px 16px;font-weight:600}
+/* ===== FAQ ===== */
+.faq{max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.qitem+.qitem{border-top:1px solid var(--line)}
+.qq{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;background:none;border:none;font:inherit;font-size:16.5px;font-weight:600;padding:18px 22px;cursor:pointer;color:var(--ink)}
+.qq .pm{flex:none;color:var(--mute);transition:transform .3s var(--ease);font-size:18px;line-height:1}
+.qitem.open .pm{transform:rotate(90deg)}
+.qa{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.qa p{padding:0 22px 20px;color:var(--mute);font-size:15.5px}
 
-/* FAQ */
-.faq{max-width:780px;margin:0 auto}
-.qitem{border-bottom:1px solid var(--line)}
-.qq{width:100%;background:none;border:none;color:var(--ink);text-align:left;padding:20px 0;font-size:17px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;font-family:'Plus Jakarta Sans';font-weight:600}
-.qq .pm{color:var(--accent);font-size:22px;transition:.3s}
-.qa{max-height:0;overflow:hidden;transition:max-height .3s ease}
-.qa p{padding:0 0 20px;color:var(--mute);font-size:15px}
-.qitem.open .pm{transform:rotate(45deg)}
+/* ===== CHIUSURA ===== */
+.finale{padding:64px 40px;text-align:center}
+.finale h2{font-size:clamp(30px,4.2vw,50px)}
+.finale p{color:var(--mute);font-size:18px;max-width:600px;margin:14px auto 28px}
+.finale .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:900px){.finale{padding:44px 22px}}
 
-/* FORM */
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:980px;margin:0 auto}
-@media(max-width:820px){.formgrid{grid-template-columns:1fr}}
-.fleft h2{font-size:32px;margin-bottom:14px}
-.fleft ul{list-style:none;margin-top:18px}
-.fleft li{padding:9px 0 9px 28px;position:relative;color:var(--ink)}
-.fleft li:before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:800}
-form{background:var(--surface);border-radius:28px;box-shadow:var(--shadow);padding:26px}
-form .fld{margin-bottom:14px}
-form label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
-form input,form select,form textarea{width:100%;background:var(--bg);border:0;border-radius:16px;padding:14px 16px;color:var(--ink);font-size:16px;outline:none;font-family:'Plus Jakarta Sans';transition:box-shadow .2s,background .2s}
-form input:focus,form select:focus,form textarea:focus{background:var(--surface);box-shadow:0 0 0 2px var(--ink)}
-.formnote{font-size:13px;color:var(--mute);margin-top:12px;text-align:center}
-@media(max-width:640px){form{padding:20px 16px}}
-
-/* ===== ANIMAZIONI ===== */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.25,.46,.45,.94),transform .7s cubic-bezier(.25,.46,.45,.94)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none} .phone,.phonescroll{animation:none!important}}
-
-/* PHONE mockup animato: la scocca resta scura, lo schermo mostra l'app chiara */
-.phonewrap{display:flex;justify-content:center;margin-top:44px}
-.phone{width:236px;height:472px;background:#0a0a0a;border:9px solid #1b1b1b;border-radius:40px;box-shadow:0 30px 60px rgba(17,17,17,.22),0 4px 10px rgba(17,17,17,.10);position:relative;overflow:visible;animation:float 5.5s ease-in-out infinite}
-.phone:before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:92px;height:19px;background:#1b1b1b;border-radius:0 0 13px 13px;z-index:3}
-.phone:after{content:'';position:absolute;left:-3px;top:86px;width:3px;height:28px;background:#3c3c3c;border-radius:2px 0 0 2px;box-shadow:0 44px 0 0 #3c3c3c}
-.phone .pwrbtn{position:absolute;right:-3px;top:112px;width:3px;height:62px;background:#3c3c3c;border-radius:0 2px 2px 0}
-.phonescreen{position:absolute;inset:0;border-radius:31px;overflow:hidden;background:var(--bg)}
-.phonescroll{width:100%;display:block;animation:appscroll 18s ease-in-out infinite}
-@keyframes appscroll{0%,8%{transform:translateY(0)}50%,58%{transform:translateY(-42%)}100%{transform:translateY(0)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-
-/* ===== SCROLLYTELLING (iPhone che si blocca e scorre) ===== */
-.story{position:relative;height:340vh}
-.storysticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
-.storysticky:before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;max-width:90vw;height:520px;background:radial-gradient(ellipse at center,rgba(184,50,63,.07),transparent 70%);z-index:-1;pointer-events:none}
-.storyinner{max-width:1040px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:1fr 300px;gap:50px;align-items:center;width:100%}
-@media(max-width:840px){.storyinner{grid-template-columns:1fr;gap:24px;text-align:center}.storytext{order:2}.storyphone{order:1}}
-.storyh{font-size:clamp(26px,4.2vw,44px);margin:10px 0 12px;min-height:1.15em;transition:opacity .3s}
-.storyp{font-size:17px;transition:opacity .3s}
-.storyphone{display:flex;justify-content:center}
-.phone.big{width:284px;height:576px;animation:none}
-.storyscroll{width:100%;display:block;will-change:transform}
-.langpill{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.12);color:var(--ink);font-size:13px;padding:6px 13px;border-radius:999px;z-index:4;white-space:nowrap}
-.storydots{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
-.sd{width:8px;height:8px;border-radius:50%;background:rgba(17,17,17,.18);transition:.35s}
-.sd.on{background:var(--accent);width:22px;border-radius:6px}
-.appui{background:var(--bg);color:var(--ink);padding:34px 13px 34px;text-align:left}
-.appbar{display:flex;justify-content:space-between;align-items:center;font-family:'Plus Jakarta Sans',serif;font-size:15px;font-weight:800;letter-spacing:-.02em;padding:4px 2px 14px}
-.applang{font-size:11px;font-weight:600;letter-spacing:0;background:var(--surface);border-radius:999px;padding:3px 9px;color:var(--ink);font-family:'Plus Jakarta Sans'}
-.appq{font-size:10px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:1.5px;margin:2px 0 9px}
-.appchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
-.appchip{background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px}
-.appchip:last-child{background:var(--surface);color:var(--ink)}
-.appbtn{background:var(--accent);color:#fff;font-weight:700;text-align:center;border-radius:999px;padding:10px;font-size:12px;margin-bottom:16px}
-.apwine{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:13px;margin-bottom:10px}
-.apwtop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
-.apwn{font-family:'Plus Jakarta Sans',serif;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.apwm{background:var(--tint);color:var(--accent);font-weight:700;font-size:10px;padding:2px 7px;border-radius:999px;white-space:nowrap}
-.apwsub{font-size:10px;color:var(--mute);margin:3px 0 6px}
-.apwlbl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);display:block;margin:6px 0 2px}
-.apwtxt{font-size:11px;color:var(--mute);line-height:1.45}
-.apmood{font-size:11.5px;font-style:italic;color:var(--mute);margin-bottom:14px;line-height:1.4}
-.apwprice{font-family:'Plus Jakarta Sans',serif;color:var(--ink);font-weight:800;font-size:14px;margin-top:9px}
-@media(prefers-reduced-motion:reduce){.story{height:auto}.storysticky{position:static;height:auto;padding:70px 0}}
-
-/* 3 ATTORI */
-.actor{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:26px;transition:.3s cubic-bezier(.25,.46,.45,.94)}
-.actor:hover{box-shadow:var(--shadow-up);transform:translateY(-4px)}
-.actor .ico{font-size:30px;margin-bottom:10px}
-.actor .tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
-.actor h3{font-size:20px;margin-bottom:8px}
-.actor p{color:var(--mute);font-size:14.5px}
-
-/* CHART cantina animato */
-.chart{display:flex;align-items:flex-end;gap:9px;height:120px;margin-top:18px}
-.chart .bar{flex:1;background:linear-gradient(180deg,var(--accent),var(--accent-dark));border-radius:6px 6px 0 0;height:6px;transition:height 1.1s cubic-bezier(.25,.46,.45,.94)}
-.chart .bar.lo{background:linear-gradient(180deg,#DAD7D3,#C6C2BD)}
-.chartcap{font-size:11px;color:var(--mute);margin-top:8px;text-align:center}
-
-/* OFFERTA / facilità */
-.offer{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:760px){.offer{grid-template-columns:1fr}}
-.offerc{background:var(--surface);border-radius:28px;box-shadow:var(--shadow);padding:30px}
-.offerc.hi{background:var(--gold-soft);box-shadow:none}
-.offerc h3{font-size:22px;margin:6px 0 10px}
-.offerc p{color:var(--mute);font-size:15px}
-.offerc.hi p{color:var(--ink)}
-.ribbon{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px}
-.ribbon.ghost{background:var(--bg);color:var(--ink)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-@media(max-width:900px){.plans{grid-template-columns:1fr}}
-.plan{background:var(--surface);border-radius:28px;box-shadow:var(--shadow);padding:30px;display:flex;flex-direction:column}
-.plan.hi{box-shadow:0 0 0 2px var(--accent),0 18px 44px rgba(184,50,63,.14)}
-.plan h3{font-size:20px;margin:0 0 6px}
-.plan .price{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-family:'Plus Jakarta Sans';margin:4px 0}
-.plan .price span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute)}
-.plan ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-direction:column;gap:11px}
-.plan ul li{color:var(--ink);font-size:15px;padding-left:24px;position:relative}
-.plan ul li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
-.plan .btn{margin-top:auto;text-align:center;width:100%}
-.plan .btn-ghost{background:var(--ink);color:#fff;box-shadow:none}
-.plan .btn-ghost:hover{background:#2B2B2B;box-shadow:none}
-
-footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mute);font-size:14px;text-align:center}
+footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--mute);border-top:1px solid var(--line);background:var(--side)}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer h4{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:10px}
+footer a{display:block;padding:3px 0;color:var(--ink2)}
 footer a:hover{color:var(--ink)}
+footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px}
+@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
 
-/* sezioni Marginalità, benefici, garanzia (18/10/2026) */
-.benefici{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.benefici ul{list-style:none;margin-top:14px}
-.benefici li{padding:8px 0 8px 26px;position:relative;color:var(--ink);font-size:15px;border-bottom:1px solid var(--line)}
-.benefici li:last-child{border-bottom:none}
-.benefici li:before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:800}
-.garanzia{background:var(--gold-soft);border-radius:28px;padding:40px;display:flex;gap:30px;align-items:center}
-.sigillo{flex:0 0 124px;height:124px;border-radius:50%;border:3px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);font-weight:800;line-height:1.05}
-.price small{display:block;font-size:13px;letter-spacing:0;color:var(--mute);font-weight:500;margin-top:4px}
-.risparmio{display:inline-block;align-self:flex-start;background:var(--gold-soft);color:var(--gold-ink);font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:12px}
-.notaprezzi{text-align:center;color:var(--mute);font-size:14px;margin-top:22px}
-.dato{max-width:760px;margin:0 auto;text-align:center}
-.dato .big2{font-size:clamp(34px,6vw,58px);font-weight:800;color:var(--ink);letter-spacing:-.035em}
-.dato .vs{color:var(--mute);font-weight:600;font-size:.5em;letter-spacing:0}
-@media(max-width:900px){.benefici{grid-template-columns:1fr}.garanzia{flex-direction:column;text-align:center;padding:28px}}
-.alt + .alt,.alt + .demo,.demo + .alt{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .scorri i,.modulo{animation:none}
+  .schermo img{transform:none}
+  .barra span{transition:none}
+}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <div class="logo">AI <span class="cop">Som</span></div>
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo" aria-label="AI Som, torna all'inizio">AI <span class="cop">Som</span></a>
   <div class="nlinks">
-    <a href="#problema">Perché</a><a href="#demo">Demo</a><a href="#marginalita">Marginalità</a><a href="#prezzi">Prezzi</a><a href="#faq">FAQ</a>
-    <a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn" style="padding:9px 18px">Prenota una call</a>
+    <a href="#moduli">Piattaforma</a><a href="#marginalita">Marginalità</a><a href="#dati">Sicurezza</a><a href="#prezzi">Prezzi</a><a href="#faq">FAQ</a><a href="https://app.ai-som.it/login">Accedi</a>
+    <a href="https://app.ai-som.it/prova" class="btn">Prova gratis</a>
   </div>
-  <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+  <button class="burger" id="burger" aria-label="Apri il menù" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="drawer" id="drawer">
-  <a href="#problema">Perché AI Som</a><a href="#demo">Prova la demo</a><a href="#marginalita">Marginalità</a><a href="#prezzi">Prezzi</a><a href="#faq">FAQ</a><a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="cop">Prenota una call →</a>
+  <a href="#moduli">Piattaforma</a><a href="#marginalita">Marginalità</a><a href="#dati">Sicurezza e dati</a><a href="#prezzi">Prezzi</a><a href="#faq">FAQ</a><a href="https://app.ai-som.it/login">Accedi</a>
+  <a href="https://app.ai-som.it/prova" class="btn">Prova gratis <span class="fr">→</span></a>
 </div>
 
 <main>
 
-<!-- HERO -->
-<header class="hero"><div class="wrap">
-  <a href="#marginalita" class="badge"><span class="dot"></span> Novità · AI Som Margini: il prezzo giusto di ogni piatto →</a>
-  <h1>Il vino giusto per ogni cliente,<br><span class="cop">dalla tua carta</span>.</h1>
-  <p class="sub">AI Som è il sommelier digitale nel menù del tuo locale: abbina il vino a ogni piatto, lo spiega al cliente nella sua lingua e consiglia solo i vini che hai in carta.</p>
-  <div class="trustline">
-    <span>⚡ Risposta <b>immediata</b></span>
-    <span>🍷 Su <b>conoscenza sommelier reale</b>, non inventata</span>
-    <span>🌍 <b>8 lingue</b></span>
-  </div>
-  <div class="cta">
-    <a href="#demo" class="btn">Prova la demo</a>
-    <a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn btn-ghost">Prenota una call gratuita</a>
-  </div>
-  <div class="heroimg">
-    <img src="hero-dashboard.png" alt="Dashboard AI Som con report e marginalità del vino" onerror="this.style.display='none'">
-  </div>
-</div></header>
+<!-- ============ PIATTAFORMA 3D ============ -->
+<section id="piattaforma" aria-label="La piattaforma AI Som">
+  <div class="stage" id="stage">
+    <canvas id="scena3d" aria-hidden="true"></canvas>
+    <img class="fallback3d" src="app-marginalita.png" alt="Marginalità, una delle schermate di AI Som" loading="lazy">
+    <div class="racconto"><div class="wrap">
 
-<!-- SCROLLYTELLING -->
-<section class="story" id="story">
-  <div class="storysticky">
-    <div class="storyinner">
-      <div class="storytext">
-        <div class="eyebrow">Guardalo in azione</div>
-        <h2 class="storyh">Il cliente sceglie i piatti dal menù</h2>
-        <p class="storyp muted">Inquadra il QR al tavolo — nessuna app da scaricare.</p>
-      </div>
-      <div class="storyphone">
-        <div class="phone big"><span class="pwrbtn"></span><div class="phonescreen"><div class="storyscroll appui">
-          <div class="appbar"><span>🍷 AI Som</span><span class="applang">🇮🇹 ▾</span></div>
-          <div class="appq">Cosa avete ordinato?</div>
-          <div class="appchips"><span class="appchip">Spaghetti alle vongole</span><span class="appchip">Frittura di paranza</span><span class="appchip">+ aggiungi</span></div>
-          <div class="appbtn">🍷 Consiglia il vino</div>
-          <div class="apmood">Per pesce e fritto: punta su freschezza, sapidità e bollicine. Ecco le 3 scelte.</div>
-          <div class="apwine"><div class="apwtop"><div class="apwn">Vermentino Colli di Luni</div><span class="apwm">94%</span></div><div class="apwsub">Liguria · Vermentino · 30€</div><span class="apwlbl">Perché funziona</span><div class="apwtxt">Sapidità marina che richiama lo iodio delle vongole, senza coprirle.</div><span class="apwlbl">Nel bicchiere</span><div class="apwtxt">Agrume, pesca bianca e una nota salina che invita al sorso.</div><div class="apwprice">30€</div></div>
-          <div class="apwine"><div class="apwtop"><div class="apwn">Sauvignon Friuli</div><span class="apwm">91%</span></div><div class="apwsub">Friuli · Sauvignon · 27€</div><span class="apwlbl">Perché funziona</span><div class="apwtxt">Acidità nervosa che sgrassa il fritto e ravviva la sapidità.</div><span class="apwlbl">Nel bicchiere</span><div class="apwtxt">Erba fresca, agrumi e fiori bianchi. Teso e verticale.</div><div class="apwprice">27€</div></div>
-          <div class="apwine"><div class="apwtop"><div class="apwn">Franciacorta Brut</div><span class="apwm">89%</span></div><div class="apwsub">Lombardia · Chardonnay · 45€</div><span class="apwlbl">Perché funziona</span><div class="apwtxt">Le bollicine puliscono il palato tra un boccone e l'altro.</div><span class="apwlbl">Nel bicchiere</span><div class="apwtxt">Crosta di pane, mela golden e perlage fine.</div><div class="apwprice">45€</div></div>
-        </div></div>
-          <div class="langpill">🇮🇹 🇬🇧 🇫🇷 🇩🇪 🇪🇸 🇷🇺 🇨🇳 🇦🇪</div>
+      <div class="passo on" data-passo="0">
+        <span class="novita"><b>Nuovo</b> Marginalità ora è inclusa in AI Som</span>
+        <h1>Vendi più vino. <span class="cop">Prezza ogni piatto sui costi veri.</span></h1>
+        <p class="sub">AI Som è la piattaforma per ristoranti, enoteche e bar: menù e carta digitali in 8 lingue, un sommelier AI che consiglia solo i vini che hai in carta e il calcolo del food cost dalle tue fatture. Un solo abbonamento.</p>
+        <div class="cta">
+          <a href="https://app.ai-som.it/prova" class="btn">Prova gratis <span class="fr">→</span></a>
+          <a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn filo">Prenota una demo</a>
         </div>
+        <p class="note"><b>39,90 €</b> al mese o <b>390 €</b> l'anno · prezzi finali, senza IVA · nessuna app per i tuoi clienti</p>
       </div>
-    </div>
-    <div class="storydots"><span class="sd on"></span><span class="sd"></span><span class="sd"></span></div>
+
+      <div class="passo" data-passo="1">
+        <span class="nn"><b>01</b>Menù e carta</span>
+        <h2>Il tuo menù, letto dall'AI e tradotto in 8 lingue.</h2>
+        <p class="d">Carichi un PDF, una foto o il link del menù che hai già: l'AI struttura piatti, prezzi e allergeni e prepara la carta dei vini, a bottiglia e al calice.</p>
+        <ul><li>Italiano, inglese, francese, tedesco, spagnolo, russo, cinese, arabo</li><li>Allergeni proposti dall'AI, confermati da te piatto per piatto</li><li>«Esaurito» con un tocco, senza ristampe</li></ul>
+      </div>
+
+      <div class="passo" data-passo="2">
+        <span class="nn"><b>02</b>Sommelier AI</span>
+        <h2>Un sommelier a ogni tavolo, anche il sabato sera.</h2>
+        <p class="d">Il cliente inquadra il QR, indica cosa mangia e riceve in pochi secondi tre vini della tua carta, con i tuoi prezzi e la motivazione nella sua lingua.</p>
+        <ul><li>Solo vini che hai davvero in carta</li><li>Le regole di abbinamento sono nel codice, l'AI scrive le frasi</li><li>Il cameriere alle prime armi propone come un esperto</li></ul>
+      </div>
+
+      <div class="passo" data-passo="3">
+        <span class="nn"><b>03</b>Schede vino</span>
+        <h2>Schede che partono dai disciplinari, non dalla fantasia.</h2>
+        <p class="d">Uvaggio, colore e tipologia vengono dai disciplinari ufficiali; gli aromi compaiono solo se verificati. Se la fonte non copre un vino, la scheda resta «da controllare» finché non la confermi tu.</p>
+        <ul><li>Profilo sensoriale su dieci voci</li><li>Temperatura e bicchiere di servizio</li><li>Ogni scheda dice da dove viene</li></ul>
+      </div>
+
+      <div class="passo" data-passo="4">
+        <span class="nn"><b>04</b>Marginalità</span>
+        <h2>Il prezzo giusto di ogni piatto, dalle tue fatture.</h2>
+        <p class="d">Fatture elettroniche XML (anche .p7m), PDF e foto diventano costi al chilo. Con affitto, bollette e personale calcola food cost massimo, prezzo minimo e prezzo per il margine che vuoi.</p>
+        <ul><li>Piatti, vini, calici, cocktail e gelato a peso</li><li>Vedi quando un fornitore alza i prezzi</li><li>Compreso nell'abbonamento AI Som</li></ul>
+      </div>
+
+      <div class="passo" data-passo="5">
+        <span class="nn"><b>05</b>Report</span>
+        <h2>Decidi la carta con i dati, non a sensazione.</h2>
+        <p class="d">Vedi quali vini vengono cercati, scelti o ignorati, quali bottiglie restano ferme e cosa segnalano i clienti. Tutto nel pannello, da computer o telefono.</p>
+        <div class="cta"><a href="#moduli" class="btn nero">Guarda il pannello <span class="fr">↓</span></a></div>
+      </div>
+
+    </div></div>
+    <div class="indice" id="indice" aria-label="Passi della piattaforma"></div>
+    <div class="scorri" id="scorri">Scorri<i></i></div>
   </div>
 </section>
 
-<!-- PROBLEMA -->
-<section id="problema"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Il problema</div><h2>La vendita di vino si perde in silenzio</h2><p>Non per colpa tua. Per come funziona il servizio in sala, ogni sera.</p></div>
-  <div class="g4">
-    <div class="card"><div class="ico">😶</div><h3>Il cliente non chiede</h3><p>Molti clienti non chiedono consiglio: temono la brutta figura. Ordinano il solito o la bottiglia più economica.</p></div>
-    <div class="card"><div class="ico">🏃</div><h3>Il sommelier non basta</h3><p>Sabato sera, 60 coperti, tutto pieno. Il tuo miglior cameriere è al tavolo 8. Il 12 aspetta. Le vendite crollano proprio quando sei più pieno.</p></div>
-    <div class="card"><div class="ico">🌍</div><h3>La barriera della lingua</h3><p>Il cliente straniero non capisce la carta e il personale non parla cinese o russo. Una tavola di 4 turisti che ordina solo acqua. Ogni sera.</p></div>
-    <div class="card"><div class="ico">📉</div><h3>Marginalità persa</h3><p>Il vino vale il 21% dello scontrino, ma spesa e volumi nei locali sono in calo (Osservatorio FIPE-UIV 2026). Chi cresce è chi ha strumenti per vendere meglio, non solo per lavorare di più.</p></div>
+<!-- ============ RIGA DEI VALORI ============ -->
+<div class="fiducia"><div class="wrap">
+  <div class="riga rv">
+    <div><b>8 lingue</b>menù, carta e consigli</div>
+    <div><b>Database in UE</b>Irlanda, con accordo sul trattamento</div>
+    <div><b>Nessuna app</b>per i clienti: basta il QR</div>
+    <div><b>Fatture XML e .p7m</b>anche PDF e foto</div>
+    <div><b>Allergeni confermati</b>dal locale, piatto per piatto</div>
   </div>
-  <div class="solbox">
-    <h3>AI Som risolve tutto questo — con un QR sul tavolo.</h3>
-    <ul>
-      <li>Il cliente esplora in autonomia, senza imbarazzo</li>
-      <li>Attivo 24/7, anche a Ferragosto alle 22:00</li>
-      <li>8 lingue: il turista cinese ordina Barolo</li>
-      <li>Tu vedi i dati: cosa vendono, cosa no, dove guadagni di più</li>
-    </ul>
-  </div>
-</div></section>
+</div></div>
 
-<!-- NUMERI -->
-<section class="alt"><div class="wrap">
-  <div class="shead"><div class="eyebrow">I numeri del mercato</div><h2>Il vino è la voce più alta del conto. E la più sottovalutata.</h2></div>
-  <div class="g2n">
-    <div class="card num"><div class="big" data-count="12" data-pre="€" data-suf=" mld">€12 mld</div><div class="lab">vino nella ristorazione</div><p>È quanto vale il vino ogni anno nei ristoranti italiani: oltre il 21% dello scontrino medio, più del 30% per un locale su cinque.</p><div class="src">Fonte: Osservatorio FIPE-UIV, aprile 2026</div></div>
-    <div class="card num"><div class="big" data-count="54" data-suf="%">54%</div><div class="lab">non rinnova la carta</div><p>Più di metà dei locali cambia la carta dei vini meno di una volta l'anno e uno su tre non fa formazione sul vino. Il sommelier digitale colma proprio questo vuoto.</p><div class="src">Fonte: Osservatorio FIPE-UIV, aprile 2026</div></div>
-  </div>
-</div></section>
-
-<!-- DEMO -->
-<section class="demo" id="demo"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Provala adesso</div><h2>Prova il sommelier su una carta campione</h2><p>Demo interattiva con 30 vini italiani reali e un menù completo. Sul tuo locale AI Som consiglia solo i vini della tua carta: per vederlo <a href="prova-sommelier.html" class="cop">richiedi la prova</a>.</p></div>
-  <div data-aisom-demo></div>
-</div></section>
-
-<!-- DENTRO AI SOM (screenshot reali, reveal allo scorrimento) -->
-<section id="dentro"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Dentro AI Som</div><h2>Semplice per il cliente, potente per te</h2><p>Lo strumento vero, non un mockup: quello che vedi è quello che usi.</p></div>
-
-  <div class="featrow">
-    <div class="feattext">
-      <div class="eyebrow">Menù e carta vini digitali</div>
-      <h3>Il tuo menù caricato dall'AI, in 8 lingue</h3>
-      <p>Incolli il testo, carichi un PDF o un link: l'AI struttura piatti, prezzi e allergeni, prepara la carta dei vini con bottiglia e calice e traduce tutto. Il turista sceglie da solo, nella sua lingua, e il sommelier gli consiglia il vino giusto.</p>
+<!-- ============ MODULI: il pannello ============ -->
+<section id="moduli" class="alt">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="label">La piattaforma</span>
+      <h2>Un pannello solo, tra sala e conti.</h2>
+      <p>Il menù caricato una volta alimenta il sommelier, le traduzioni e il calcolo dei prezzi. Tocca le voci a sinistra.</p>
     </div>
-    <div class="featimg"><img src="shot-menu.png" alt="Import del menù con AI da PDF, testo o link" onerror="this.closest('.featrow').style.display='none'"></div>
-  </div>
-
-  <div class="featrow rev">
-    <div class="feattext">
-      <div class="eyebrow">Novità · Marginalità</div>
-      <h3>Il prezzo giusto di ogni piatto, dai tuoi costi veri</h3>
-      <p>Fatture, bollette, personale, affitto e macchinari diventano il prezzo minimo e il prezzo per il tuo margine di ogni piatto, vino e calice. <a href="https://ai-som-saas.vercel.app/margini/demo" target="_blank" rel="noopener" class="cop">Prova la demo →</a></p>
-    </div>
-    <div class="featimg"><img src="shot-marginalita.png" alt="AI Som Margini: costi fissi, costo per cliente, pareggio e food cost massimo" onerror="this.closest('.featrow').style.display='none'"></div>
-  </div>
-</div></section>
-
-<!-- UN SISTEMA, TRE VANTAGGI -->
-<section id="sistema"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Un sistema, tre vantaggi</div><h2>L'AI lavora per tutti e tre i lati del tavolo</h2><p>Non è solo per il cliente. AI Som aiuta chi ordina, chi serve e chi gestisce.</p></div>
-  <div class="g3">
-    <div class="actor"><div class="ico">🍷</div><span class="tag">Il cliente</span><h3>Compra il vino giusto</h3><p>Sceglie i piatti e riceve gli abbinamenti dalla tua carta, nella sua lingua. Niente imbarazzo, niente "il solito".</p></div>
-    <div class="actor"><div class="ico">🧑‍🍳</div><span class="tag">L'operatore di sala</span><h3>Consiglia senza esitare</h3><p>L'AI suggerisce l'abbinamento e i piatti adatti: anche il cameriere alle prime armi propone come un sommelier — e serve più in fretta.</p></div>
-    <div class="actor"><div class="ico">📊</div><span class="tag">Il ristoratore</span><h3>Vede le rotazioni della cantina</h3><p>Quali bottiglie girano, quali sono ferme, dove guadagni. Decidi cosa spingere coi dati, non a sensazione.</p>
-      <div class="chart" id="cantina">
-        <div class="bar" data-h="82"></div><div class="bar" data-h="54"></div><div class="bar lo" data-h="20"></div><div class="bar" data-h="70"></div><div class="bar lo" data-h="28"></div><div class="bar" data-h="94"></div>
+    <div class="app rv" id="app">
+      <aside>
+        <div class="marchio">AI <span class="cop">Som</span></div>
+        <button type="button" class="on" data-m="sommelier">Sommelier <i></i></button>
+        <button type="button" data-m="menu">Menù e carta <i></i></button>
+        <button type="button" data-m="schede">Schede vino <i></i></button>
+        <button type="button" data-m="margini">Marginalità <i></i></button>
+        <button type="button" data-m="report">Report <i></i></button>
+        <div class="gr">Su richiesta</div>
+        <button type="button" data-m="ordini">Ordini dal tavolo <i class="g"></i></button>
+      </aside>
+      <div class="corpo">
+        <div class="modulo on" id="m-sommelier">
+          <span class="stato">✓ Carta pronta</span>
+          <h3>Sommelier AI</h3>
+          <p class="sotto">Tavolo 12 · Spaghetti alle vongole, Frittura di paranza</p>
+          <div class="elenco">
+            <div><div><span class="puntino" style="background:var(--accent)"></span>Vermentino Colli di Luni<small>Sapidità marina che richiama lo iodio delle vongole, senza coprirle.</small></div><div class="p">30,00 €<em>94% abbinamento</em></div></div>
+            <div><div><span class="puntino" style="background:#C9A227"></span>Sauvignon Friuli<small>Acidità tesa che sgrassa il fritto e ravviva la sapidità.</small></div><div class="p">27,00 €<em>91% abbinamento</em></div></div>
+            <div><div><span class="puntino" style="background:var(--gold)"></span>Franciacorta Brut<small>Le bollicine puliscono il palato tra un boccone e l'altro.</small></div><div class="p">45,00 €<em>89% abbinamento</em></div></div>
+          </div>
+          <div class="lingue"><span class="on">IT</span><span>EN</span><span>FR</span><span>DE</span><span>ES</span><span>RU</span><span>中文</span><span>العربية</span></div>
+        </div>
+        <div class="modulo" id="m-menu">
+          <span class="stato">✓ Pubblicato</span>
+          <h3>Menù e carta</h3>
+          <p class="sotto">Letto da PDF, foto o link · tradotto in 8 lingue</p>
+          <div class="elenco">
+            <div><div>Spaghetti alle vongole<small><span class="chip">Molluschi</span><span class="chip">Glutine</span><span class="chip ok">Allergeni confermati</span></small></div><div class="p">16,00 €</div></div>
+            <div><div>Frittura di paranza<small><span class="chip">Pesce</span><span class="chip">Glutine</span><span class="chip ok">Allergeni confermati</span></small></div><div class="p">18,00 €</div></div>
+            <div><div>Barbera d'Asti DOCG<small>Bottiglia e calice</small></div><div class="p">26,00 €<em>calice 6,00 €</em></div></div>
+          </div>
+        </div>
+        <div class="modulo" id="m-schede">
+          <span class="stato">✓ Da disciplinare</span>
+          <h3>Barbera d'Asti DOCG</h3>
+          <p class="sotto">Rosso · fermo · secco · servire a 16–18 °C</p>
+          <div class="kpi" style="grid-template-columns:repeat(3,1fr)">
+            <div><div class="k">Uvaggio</div><div class="v" style="font-size:20px">Barbera</div><div class="s">min. 90%, da disciplinare</div></div>
+            <div><div class="k">Colore</div><div class="v" style="font-size:20px">Rubino</div><div class="s">da disciplinare</div></div>
+            <div><div class="k">Aromi</div><div class="v" style="font-size:20px">Verificati</div><div class="s">o assenti, mai inventati</div></div>
+          </div>
+          <div class="dots">
+            <div>Struttura<span><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i></span></div>
+            <div>Freschezza<span><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i></span></div>
+            <div>Acidità<span><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></span></div>
+            <div>Sapidità<span><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i></span></div>
+            <div>Tannino<span><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i></span></div>
+            <div>Persistenza<span><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i></span></div>
+          </div>
+        </div>
+        <div class="modulo" id="m-margini">
+          <span class="stato">✓ Salvato</span>
+          <h3>Marginalità</h3>
+          <p class="sotto">Demo · Trattoria di esempio</p>
+          <div class="kpi">
+            <div><div class="k">Food cost massimo</div><div class="v cop">31%</div><div class="s">sul prezzo senza IVA</div></div>
+            <div><div class="k">Ogni cliente costa</div><div class="v num">15,93 €</div><div class="s">prima di mangiare</div></div>
+            <div><div class="k">Pareggio al mese</div><div class="v num">31.052 €</div><div class="s">≈ 38 coperti al giorno</div></div>
+            <div><div class="k">Utile stimato</div><div class="v num" style="color:var(--ok)">7.033 €</div><div class="s">con i prezzi di oggi</div></div>
+          </div>
+          <div class="box" style="margin-top:16px;padding:16px 18px">
+            <div style="display:flex;justify-content:space-between;font-weight:700"><span>Costi fissi</span><span class="num">20.704 € <small class="muted" style="font-weight:500">al mese</small></span></div>
+            <div class="barra"><span style="width:16.2%;background:#6B625C"></span><span style="width:7.8%;background:var(--gold)"></span><span style="width:2.5%;background:#9A938D"></span><span style="width:70.5%;background:var(--accent)"></span><span style="width:3%;background:#CFC9C3"></span></div>
+            <div class="legenda"><span>Immobile <b>3.350 €</b></span><span>Bollette <b>1.610 €</b></span><span>Macchinari <b>520 €</b></span><span>Personale <b>14.600 €</b></span><span>Altri <b>624 €</b></span></div>
+          </div>
+        </div>
+        <div class="modulo" id="m-report">
+          <span class="stato">✓ Aggiornato</span>
+          <h3>Report del vino</h3>
+          <p class="sotto">Cosa cercano i clienti e cosa resta in cantina</p>
+          <div class="elenco">
+            <div><div><span class="puntino" style="background:var(--accent)"></span>Vini scelti dopo il consiglio<small>quelli da tenere sempre in carta</small></div><div class="p">Più scelti</div></div>
+            <div><div><span class="puntino" style="background:var(--gold)"></span>Vini proposti e ignorati<small>da rivedere: prezzo, descrizione o posizione</small></div><div class="p">Da rivedere</div></div>
+            <div><div><span class="puntino" style="background:#B9B2AC"></span>Bottiglie mai proposte<small>cantina ferma, capitale immobilizzato</small></div><div class="p">Ferme</div></div>
+            <div><div><span class="puntino" style="background:var(--ink)"></span>Segnalazioni dei clienti<small>un consiglio che non ha convinto, moderato</small></div><div class="p">Da leggere</div></div>
+          </div>
+        </div>
+        <div class="modulo" id="m-ordini">
+          <span class="stato" style="color:var(--gold-ink)">Su richiesta</span>
+          <h3>Ordini dal tavolo</h3>
+          <p class="sotto">Si accende locale per locale, in fase di avvio</p>
+          <p class="t">Il cliente ordina dal telefono, il locale riceve, decide come servire il vino e stampa la comanda. Nome facoltativo, nessun account; i dati del tavolo si cancellano alla sua chiusura.</p>
+          <div style="margin-top:22px"><a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn nero">Chiedilo in una call <span class="fr">→</span></a></div>
+        </div>
       </div>
-      <div class="chartcap">Rotazione bottiglie — in evidenza i fermi</div>
     </div>
   </div>
-  <div class="phonewrap">
-    <div class="phone"><span class="pwrbtn"></span><div class="phonescreen"><div class="phonescroll appui">
-      <div class="appbar"><span>🍷 AI Som</span><span class="applang">🇮🇹 ▾</span></div>
-      <div class="appq">Cosa avete ordinato?</div>
-      <div class="appchips"><span class="appchip">Tagliata di manzo</span><span class="appchip">Risotto ai funghi</span><span class="appchip">+ aggiungi</span></div>
-      <div class="appbtn">🍷 Consiglia il vino</div>
-      <div class="apmood">Per carne e funghi: punta su struttura, morbidezza e note terrose. Ecco le 3 scelte.</div>
-      <div class="apwine"><div class="apwtop"><div class="apwn">Barbera d'Asti</div><span class="apwm">93%</span></div><div class="apwsub">Piemonte · Barbera · 26€</div><span class="apwlbl">Perché funziona</span><div class="apwtxt">Acidità viva che sgrassa la carne e regge le note terrose dei funghi.</div><span class="apwlbl">Nel bicchiere</span><div class="apwtxt">Ciliegia matura, spezie dolci e un finale sapido.</div><div class="apwprice">26€</div></div>
-      <div class="apwine"><div class="apwtop"><div class="apwn">Chianti Classico</div><span class="apwm">90%</span></div><div class="apwsub">Toscana · Sangiovese · 32€</div><span class="apwlbl">Perché funziona</span><div class="apwtxt">Tannino presente ma equilibrato, accompagna la tagliata senza coprirla.</div><span class="apwlbl">Nel bicchiere</span><div class="apwtxt">Frutti rossi, viola e un tocco di erbe mediterranee.</div><div class="apwprice">32€</div></div>
-      <div class="apwine"><div class="apwtop"><div class="apwn">Nebbiolo Langhe</div><span class="apwm">88%</span></div><div class="apwsub">Piemonte · Nebbiolo · 29€</div><span class="apwlbl">Perché funziona</span><div class="apwtxt">Eleganza e note terrose in sintonia con il risotto ai funghi.</div><span class="apwlbl">Nel bicchiere</span><div class="apwtxt">Rosa appassita, sottobosco e tannino setoso.</div><div class="apwprice">29€</div></div>
-    </div></div></div>
-  </div>
-</div></section>
+</section>
 
-<!-- GESTIONE ORDINI -->
-<section id="analisi" class="alt"><div class="wrap">
-  <div class="shead"><div class="eyebrow">L'analisi</div><h2>Il margine non si perde in sala.<br>Si perde nei conti.</h2><p>Prima dei benefici, i numeri del settore. Sono pubblici e spiegano perché tanti locali lavorano tanto e guadagnano poco.</p></div>
-  <div class="g3">
-    <div class="card num"><div class="big">29.097</div><div class="lab">imprese chiuse nel 2024</div><p>Contro 10.719 aperture. Dopo 5 anni resta aperto solo il 53% delle imprese, e la FIPE lo lega alle capacità di gestione.</p><div class="src">Fonte: FIPE, Rapporto Ristorazione 2025</div></div>
-    <div class="card num"><div class="big">+14,7%</div><div class="lab">i listini in tre anni</div><p>Dal 2021 al 2024 i prezzi dei ristoranti sono saliti meno dell'inflazione (+15,4%) mentre energia, personale e materie prime correvano: il margine si è ristretto senza che nessuno lo misurasse.</p><div class="src">Fonte: FIPE, Rapporto Ristorazione 2025</div></div>
-    <div class="card num"><div class="big">−6%</div><div class="lab">consumi in volume sul 2019</div><p>Il fuori casa vale di più (+11,3%) ma si consuma meno di prima del Covid: meno ordini, e ognuno deve rendere di più.</p><div class="src">Fonte: FIPE, Rapporto Ristorazione 2025</div></div>
-  </div>
-  <div class="g3" style="margin-top:22px">
-    <div class="card num"><div class="big">21%</div><div class="lab">dello scontrino è vino</div><p>12 miliardi l'anno. Ma la spesa per il vino cala (saldo −17) e i volumi ancora di più (−28, −35 nelle trattorie).</p><div class="src">Fonte: Osservatorio FIPE-UIV, aprile 2026</div></div>
-    <div class="card num"><div class="big">53%</div><div class="lab">fatica a gestire il vino</div><p>Più di metà dei ristoratori dichiara problemi nella gestione del vino; il primo è la domanda che cala.</p><div class="src">Fonte: Osservatorio FIPE-UIV, aprile 2026</div></div>
-    <div class="card num"><div class="big">30-40%</div><div class="lab">del fatturato al personale</div><p>Con servizio al tavolo il personale pesa dal 30 al 40%, le materie prime dal 28 al 35%, l'affitto fino al 10%. Per l'utile resta poco, e basta un prezzo sbagliato per azzerarlo.</p><div class="src">Incidenze indicative di settore</div></div>
-  </div>
-  <div class="solbox">
-    <h3>Cosa ne ricaviamo</h3>
-    <ul>
-      <li><b>Il vino è il punto più facile da cui recuperare margine</b>: è un quinto del conto, ha il ricarico più alto e oggi in sala nessuno ha il tempo di consigliarlo. È il lavoro di AI Som.</li>
-      <li><b>I prezzi vanno rifatti sui costi veri</b>, non col «food cost per tre». Nella trattoria d'esempio della nostra demo (20.700 € di costi fissi al mese, 50 coperti al giorno) ogni cliente costa 15,93 € prima ancora di mangiare e le materie prime non possono superare il 31% del prezzo: col «per tre» guadagnerebbe il 6-7% invece del 12% che vuole. È il calcolo di Marginalità.</li>
-      <li><b>Servono tutti e due</b>: vendere di più quello che rende, e farlo pagare il giusto.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="marginalita"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Novità · AI Som Margini</div><h2>Quanto deve costare ogni piatto<br>per guadagnare davvero</h2><p>Fotografi le fatture e le bollette, inserisci affitto, personale e macchinari: Margini ti dice il prezzo minimo e il prezzo giusto di ogni piatto, vino, calice, cocktail e gelato.</p>
-    <div class="cta" style="margin-top:24px;justify-content:center"><a href="https://ai-som-saas.vercel.app/margini/demo" target="_blank" rel="noopener" class="btn">Prova la demo di Margini</a><a href="#prezzi" class="btn btn-ghost">Vedi i prezzi</a></div>
-  </div>
-  <div class="featrow">
-    <div class="feattext">
-      <div class="eyebrow">Il risultato in alto, sempre</div>
-      <h3>Mentre compili, i numeri si aggiornano</h3>
-      <p>Costi fissi del mese, quanto ti costa ogni cliente, l'incasso per andare in pari, il tuo food cost massimo, l'utile stimato e le voci che non coprono i costi. Un menù laterale ti accompagna sezione per sezione e ti dice cosa manca.</p>
+<!-- ============ NUMERI DEL SETTORE ============ -->
+<section id="mercato">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="label">Perché adesso</span>
+      <h2>Il margine si perde in silenzio: in sala e nei conti.</h2>
+      <p>I numeri del settore sono pubblici e spiegano perché tanti locali lavorano tanto e guadagnano poco.</p>
     </div>
-    <div class="featimg"><img src="shot-marginalita.png" alt="AI Som Margini: il risultato in alto e il menù laterale" onerror="this.closest('.featrow').style.display='none'"></div>
-  </div>
-  <div class="g4">
-    <div class="card"><div class="ico">🧾</div><h3>Fatture lette da sole</h3><p>XML della fattura elettronica (anche firmato .p7m), PDF o foto dal telefono. Ogni riga diventa un ingrediente col suo prezzo al chilo; se il formato non c'è, conta la media degli acquisti.</p></div>
-    <div class="card"><div class="ico">💡</div><h3>Tutti i costi, nessuno dimenticato</h3><p>Affitto o mutuo, bollette (anche dalla foto), personale, leasing e macchinari, commercialista, TARI. E il tuo stipendio: se non lo metti, il margine che vedi è il tuo lavoro.</p></div>
-    <div class="card"><div class="ico">🍝</div><h3>Anche i nomi di fantasia</h3><p>«Il Giardino della Nonna»? Spunti gli ingredienti tra oltre 2.000 alimenti o lo descrivi in due parole, e l'AI propone ricetta e grammature da controllare.</p></div>
-    <div class="card"><div class="ico">🍷</div><h3>Bottiglia e calice</h3><p>Il costo vero del calice, col vino che si perde nelle bottiglie aperte. Vale anche per cocktail, birra alla spina, gelato a peso e taglieri da enoteca.</p></div>
-  </div>
-  <div class="solbox">
-    <h3>Come calcola il prezzo giusto</h3>
-    <ul>
-      <li>Somma i costi fissi del mese e li confronta con l'incasso: su 100 € incassati sa quanti ne vanno ad affitto, bollette e personale.</li>
-      <li>Aggiunge il margine che vuoi tu, in percentuale o in euro al mese: quello che resta è il tuo <b>food cost massimo</b>.</li>
-      <li>Per ogni voce prende il costo delle materie prime dalle fatture e calcola il <b>prezzo minimo</b> (zero perdite) e il <b>prezzo per il tuo margine</b>, IVA inclusa.</li>
-      <li>Si installa su computer e telefono. Per ristoranti, pizzerie, bar, gelaterie, pasticcerie ed enoteche.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="benefici" class="alt"><div class="wrap">
-  <div class="shead"><div class="eyebrow">I benefici</div><h2>Cosa ci guadagni, concretamente</h2><p>Dall'analisi a quello che cambia nel tuo locale, voce per voce.</p></div>
-  <div class="benefici">
-    <div class="card"><div class="ico">🍷</div><h3>AI Som</h3><p class="muted">Sommelier, menù e carta vini digitali</p><ul>
-      <li>Un sommelier a ogni tavolo, anche il sabato sera</li>
-      <li>8 lingue: il turista ordina il vino, non l'acqua</li>
-      <li>Il cameriere nuovo consiglia come un esperto</li>
-      <li>Menù e carta aggiornati in un minuto, senza ristampe</li>
-      <li>Cantina ferma sotto controllo: vedi le bottiglie mai scelte</li>
-      <li>Report: vini che rendono di più, bottiglia o calice</li>
-      <li>Nessuna app da scaricare: un QR sul tavolo</li>
-    </ul></div>
-    <div class="card"><div class="ico">💰</div><h3>Marginalità</h3><p class="muted">Il prezzo giusto dai costi veri</p><ul>
-      <li>Sai quanto ti costa ogni cliente prima che si sieda</li>
-      <li>Il tuo food cost massimo, ricavato dai tuoi conti</li>
-      <li>Prezzo minimo e prezzo giusto di ogni voce</li>
-      <li>Fatture lette in automatico: XML, PDF o foto</li>
-      <li>Allarme rincari: vedi quando un fornitore alza i prezzi</li>
-      <li>Pareggio chiaro: quanti coperti ti servono al giorno</li>
-      <li>Ti dice lui cosa manca, voce per voce</li>
-      <li>Cambi il margine e vedi subito i nuovi prezzi</li>
-    </ul></div>
-    <div class="card hi"><div class="ico">🤝</div><h3>Insieme</h3><p class="muted">AI Som + Marginalità</p><ul>
-      <li>Il sommelier fa vendere più vino, Margini ti dice quanto ti lascia ogni bottiglia e ogni calice</li>
-      <li>Prezzi di calici e bottiglie che reggono, con lo spreco già calcolato</li>
-      <li>Il menù di AI Som entra in Margini con un clic</li>
-      <li>Un solo accesso, una sola assistenza</li>
-      <li>Risparmi 190 € l'anno</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<!-- PREZZI -->
-<section id="prezzi" class="alt"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Piani e prezzi</div><h2>Due strumenti, un prezzo chiaro</h2><p>Abbonamento mensile o annuale. Prezzi finali, senza IVA (regime forfettario). Puoi provarli prima di decidere.</p></div>
-  <div class="plans">
-    <div class="plan">
-      <h3>AI Som</h3>
-      <div class="price">39,90 €<span> / mese</span><small>oppure 390 € l'anno: due mesi gratis</small></div>
-      <ul>
-        <li>Sommelier AI che consiglia il vino su ogni piatto</li>
-        <li>Menù digitale multilingua via QR</li>
-        <li>Carta dei vini digitale, bottiglia e calice</li>
-        <li>Report vino: cantina ferma, vini che rendono di più</li>
-        <li>Nessuna app da scaricare per il cliente</li>
-      </ul>
-      <a href="https://ai-som-saas.vercel.app/prova" class="btn btn-ghost">Prova gratis →</a>
+    <div class="numeri rv">
+      <div><div class="v num cop" data-conta="21" data-suf="%">21%</div><div class="l">dello scontrino è vino</div><p>12 miliardi l'anno nella ristorazione italiana, ma spesa e volumi sono in calo.</p><span class="f">Fonte: Osservatorio FIPE-UIV, aprile 2026</span></div>
+      <div><div class="v num" data-conta="54" data-suf="%">54%</div><div class="l">non rinnova la carta</div><p>Più di metà dei locali cambia la carta meno di una volta l'anno; uno su tre non fa formazione sul vino.</p><span class="f">Fonte: Osservatorio FIPE-UIV, aprile 2026</span></div>
+      <div><div class="v num" data-conta="14.7" data-pre="+" data-suf="%">+14,7%</div><div class="l">i listini in tre anni</div><p>Dal 2021 al 2024, meno dell'inflazione (+15,4%), mentre energia, personale e materie prime correvano.</p><span class="f">Fonte: FIPE, Rapporto Ristorazione 2025</span></div>
     </div>
-    <div class="plan hi">
-      <div class="risparmio">Conviene · risparmi 190 €</div>
-      <h3>AI Som + Marginalità</h3>
-      <div class="price">800 €<span> / anno</span><small>solo annuale · pari a 66,67 € al mese</small></div>
-      <ul>
-        <li>Tutto di <b>AI Som</b></li>
-        <li>Tutto di <b>Marginalità</b></li>
-        <li>Il menù entra in Margini con un clic</li>
-        <li>Prezzi di bottiglie e calici calcolati sui costi veri</li>
-      </ul>
-      <a href="#contatti" class="btn">Richiedi la combo →</a>
-    </div>
-    <div class="plan">
-      <h3>Marginalità</h3>
-      <div class="price">600 €<span> / anno</span><small>oppure 59 € al mese</small></div>
-      <ul>
-        <li>Prezzo minimo e prezzo giusto di ogni piatto, vino e calice</li>
-        <li>Fatture lette in automatico (XML, PDF, foto)</li>
-        <li>Bollette, personale, affitto e macchinari</li>
-        <li>Ricette con oltre 2.000 alimenti</li>
-        <li>App per computer e telefono</li>
-      </ul>
-      <a href="prova-margini.html" class="btn btn-ghost">Prova il calcolatore →</a>
+    <div class="tre">
+      <div class="box rv"><h3>Vendere meglio</h3><p>Il vino ha il ricarico più alto e in sala nessuno ha il tempo di consigliarlo. È il lavoro del sommelier AI.</p></div>
+      <div class="box rv d1"><h3>Prezzare giusto</h3><p>Il «food cost per tre» non regge con questi costi fissi. I prezzi vanno rifatti sui costi veri.</p></div>
+      <div class="box rv d2"><h3>Con gli stessi dati</h3><p>Un solo menù, un solo accesso: quello che vendi e quanto ti lascia, nello stesso pannello.</p></div>
     </div>
   </div>
-  <p class="notaprezzi">Prezzi finali, senza IVA (regime forfettario).</p>
-</div></section>
+</section>
 
-<!-- COME FUNZIONA -->
-<section class="alt"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Come funziona</div><h2>Tre passi. Nessuna competenza tecnica.</h2></div>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Carichiamo il tuo catalogo</h3><p>Da Excel, PDF o anche solo un link. L'AI struttura vini e menù e propone gli allergeni, che confermi tu prima di andare online.</p></div>
-    <div class="step"><div class="n">2</div><h3>Metti il QR sul tavolo</h3><p>Card brandizzata col tuo logo e colori. Il cliente inquadra dal telefono, senza scaricare nulla.</p></div>
-    <div class="step"><div class="n">3</div><h3>Vendi di più e misuri tutto</h3><p>Il sommelier guida ogni tavolo. Tu dalla dashboard vedi cosa funziona, in tempo reale.</p></div>
-  </div>
-</div></section>
-
-<!-- SCENARI -->
-<section id="scenari"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Scenari d'uso</div><h2>Si adatta a come lavori</h2></div>
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-t="0">🍝 Ristorante</button>
-    <button class="tab" data-t="1">🍷 Enoteca</button>
-    <button class="tab" data-t="2">🍸 Bar & Wine Bar</button>
-    <button class="tab" data-t="3">🏨 Hotel & Produttore</button>
-  </div>
-  <div class="tabpane active" data-p="0"><h3>Ristorante</h3><p class="muted">Alza lo scontrino guidando gli abbinamenti, gestisci pranzo e cena e scopri quali piatti e vini rendono di più.</p><ul><li>Abbinamento intelligente carne/pesce per tutto il tavolo</li><li>Prezzi di piatti e vini calcolati sui costi veri, con Marginalità</li><li>Report vino: cantina ferma, bottiglia contro calice</li></ul></div>
-  <div class="tabpane" data-p="1"><h3>Enoteca</h3><p class="muted">Valorizza ogni etichetta: il sommelier digitale racconta i vini e spinge le bottiglie di pregio, anche al calice.</p><ul><li>Schede vino ricche con profilo sensoriale</li><li>Vendita al calice e alla bottiglia</li><li>Il cliente esplora da solo e acquista con sicurezza</li></ul></div>
-  <div class="tabpane" data-p="2"><h3>Bar & Wine Bar</h3><p class="muted">Flusso alto e clientela internazionale: menù multilingua e proposte automatiche velocizzano il servizio e aumentano le consumazioni.</p><ul><li>8 lingue per i turisti, zero attese</li><li>Proposte rapide per aperitivo e calici</li><li>Più rotazione, più consumazioni per tavolo</li></ul></div>
-  <div class="tabpane" data-p="3"><h3>Hotel & Produttore</h3><p class="muted">Un'esperienza premium per i tuoi ospiti e una vetrina digitale per le tue etichette.</p><ul><li>Sommelier digitale per ristorante d'hotel</li><li>Storytelling delle bottiglie del produttore</li><li>Versione white label e per e-commerce</li></ul></div>
-</div></section>
-
-<!-- PRODOTTI -->
-<section class="alt"><div class="wrap">
-  <div class="shead"><div class="eyebrow">La gamma</div><h2>Una soluzione per ogni attività</h2><p>Dal sommelier digitale via QR alla marginalità, all'e-commerce e al white label.</p></div>
-  <div class="g4">
-    <div class="card"><div class="ico">🍽️</div><h3>AI Som</h3><p>Il sommelier digitale via QR per ristoranti ed enoteche. Menù, carta vini, report.</p></div>
-    <div class="card"><div class="ico">🛒</div><h3>AI Som per siti web</h3><p>Widget per e-commerce di vino: consiglia e converte direttamente nello shop.</p></div>
-    <div class="card"><div class="ico">🏷️</div><h3>AI Som White Label</h3><p>La tecnologia col tuo brand, per catene e gruppi della ristorazione.</p></div>
-    <div class="card"><div class="ico">💰</div><h3>AI Som Margini</h3><p>Il prezzo giusto di ogni piatto, vino e calice, calcolato su fatture, bollette e personale.</p></div>
-  </div>
-</div></section>
-
-<!-- SOCIAL PROOF -->
-<section><div class="wrap">
-  <div class="dato">
-    <div class="eyebrow">Il dato reale</div>
-    <div class="big2">31,47 € <span class="vs">contro</span> 14,51 €</div>
-    <p class="muted" style="margin-top:10px">Il valore medio del vino scelto col sommelier AI Som, contro la media della carta: una settimana di servizio reale in un ristorante di pesce in Toscana, 39 tavoli. Stesso locale, stessa carta, stessi camerieri.</p>
-  </div>
-</div></section>
-
-<!-- LINGUE -->
-<section class="alt"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Multilingua</div><h2>La barriera della lingua non esiste più</h2></div>
-  <div class="flags">
-    <span class="flagb">🇮🇹 Italiano</span><span class="flagb">🇬🇧 English</span><span class="flagb">🇫🇷 Français</span><span class="flagb">🇩🇪 Deutsch</span><span class="flagb">🇷🇺 Русский</span><span class="flagb">🇨🇳 中文</span><span class="flagb">🇯🇵 日本語</span><span class="flagb">🇦🇪 العربية</span>
-  </div>
-  <p class="muted" style="text-align:center;margin-top:24px;max-width:620px;margin-left:auto;margin-right:auto">Il cliente scrive nella sua lingua. AI Som risponde nella sua lingua. La barriera non esiste più.</p>
-</div></section>
-
-<!-- FAQ -->
-<section id="faq"><div class="wrap">
-  <div class="shead"><div class="eyebrow">Domande frequenti</div><h2>Tutto quello che vuoi sapere</h2></div>
-  <div class="faq" id="faq"></div>
-</div></section>
-
-<!-- CONTATTI -->
-<section id="contatti" class="alt"><div class="wrap">
-  <div class="formgrid">
-    <div class="fleft">
-      <div class="eyebrow">Una call. Zero impegno.</div>
-      <h2 style="margin-top:10px">Ti mostriamo AI Som dal vivo sul tuo catalogo</h2>
-      <p class="muted">Capiamo insieme se fa per te — senza fretta e senza pressione commerciale.</p>
-      <ul>
-        <li>Demo live con i tuoi vini reali</li>
-        <li>Analisi del tuo contesto specifico</li>
-        <li>Ti aiutiamo a scegliere il piano adatto</li>
-        <li>Ti ricontattiamo noi per fissare la demo</li>
-        <li>Nessun obbligo di acquisto</li>
-      </ul>
-      <a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn" style="margin-top:20px">📅 Scegli tu lo slot — prenota la call →</a>
-      <p class="muted" style="font-size:13px;margin-top:12px">Preferisci scrivere? Usa il form qui accanto.</p>
-    </div>
+<!-- ============ MARGINALITÀ ============ -->
+<section id="marginalita" class="alt">
+  <div class="wrap mg">
     <div>
-      <form action="https://formsubmit.co/info@ai-som.it" method="POST" data-offerta="homepage">
-        <input type="hidden" name="_subject" value="Nuova richiesta call — AI Som">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://www.ai-som.it/grazie.html?offerta=homepage">
-        <div class="fld"><label>Nome e Cognome *</label><input name="Nome" required></div>
-        <div class="fld"><label>Email *</label><input type="email" name="Email" required></div>
-        <div class="fld"><label>Telefono</label><input name="Telefono"></div>
-        <div class="fld"><label>Tipo di attività</label>
-          <select name="Attivita"><option>Ristorante</option><option>Trattoria / Osteria</option><option>Pizzeria</option><option>Enoteca</option><option>Bar / Wine Bar</option><option>Gelateria</option><option>Pasticceria</option><option>E-commerce vino</option><option>Produttore vitivinicolo</option><option>Altro</option></select>
-        </div>
-        <div class="fld"><label>Prodotto di interesse</label>
-          <select name="Prodotto"><option>AI Som + Marginalità (800 €/anno)</option><option>AI Som (390 €/anno o 39,90 €/mese)</option><option>Marginalità (600 €/anno)</option><option>AI Som per siti web</option><option>AI Som White Label</option><option>Non so ancora</option></select>
-        </div>
-        <div class="fld"><label>Numero di coperti o referenze vino</label><input name="Dimensione"></div>
-        <div class="fld"><label>Messaggio (opzionale)</label><textarea name="Messaggio" rows="3"></textarea></div>
-        <button class="btn" type="submit" style="width:100%">Prenota la call gratuita →</button>
-        <div class="formnote">Ti ricontattiamo noi · info@ai-som.it · <a href="privacy.html" class="cop">Informativa privacy</a></div>
-      </form>
+      <div class="rv"><span class="label">Marginalità · inclusa</span>
+      <h2 style="font-size:clamp(30px,3.8vw,46px);margin:10px 0 14px">Quanto deve costare ogni piatto per guadagnare davvero.</h2>
+      <p class="muted" style="font-size:17.5px">Nella trattoria d'esempio della demo, 20.704 € di costi fissi al mese: ogni cliente costa 15,93 € prima ancora di mangiare e le materie prime non possono superare il 31% del prezzo.</p></div>
+      <ol class="rv d1">
+        <li><div><b>Fatture lette da sole</b><span>XML della fattura elettronica, anche firmato .p7m, PDF o foto. Ogni riga diventa un ingrediente con il suo prezzo al chilo.</span></div></li>
+        <li><div><b>Tutti i costi, nessuno dimenticato</b><span>Affitto o mutuo, bollette, personale, leasing, commercialista, TARI. E il tuo stipendio.</span></div></li>
+        <li><div><b>Bottiglia e calice</b><span>Il costo vero del calice, con il vino che si perde nelle bottiglie aperte.</span></div></li>
+      </ol>
+      <div class="rv d2" style="margin-top:26px"><a href="https://app.ai-som.it/margini/demo" class="btn nero">Apri la demo di Marginalità <span class="fr">→</span></a></div>
+    </div>
+    <div class="schermo rv" id="schermo"><img src="app-marginalita.png" alt="Marginalità: food cost massimo, costo per cliente, pareggio, utile stimato e costi fissi della trattoria d'esempio" width="1440" height="900" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ============ DEMO ============ -->
+<section id="demo">
+  <div class="wrap">
+    <div class="shead c rv">
+      <span class="label">Provalo adesso</span>
+      <h2>Due demo, nessuna registrazione.</h2>
+      <p>Il sommelier su una carta campione di vini italiani reali e Marginalità su una trattoria d'esempio.</p>
+    </div>
+    <div class="demo">
+      <a href="prova-sommelier.html" class="dcard box rv tilt"><span class="label">Sommelier AI</span><h3>Scegli i piatti, ricevi tre vini.</h3><p>L'abbinamento come lo vede il cliente al tavolo, in una delle 8 lingue.</p><span class="btn">Apri la demo <span class="fr">→</span></span></a>
+      <a href="https://app.ai-som.it/margini/demo" class="dcard box rv d1 tilt"><span class="label">Marginalità</span><h3>Cambia i costi, guarda i prezzi.</h3><p>Lo strumento vero su una trattoria inventata: i dati restano sul tuo dispositivo.</p><span class="btn nero">Apri Marginalità <span class="fr">→</span></span></a>
     </div>
   </div>
-</div></section>
+</section>
+
+<!-- ============ SICUREZZA E DATI ============ -->
+<section id="dati" class="alt">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="label">Sicurezza e dati</span>
+      <h2>Scritto chiaro: dove vanno i dati, chi li tratta.</h2>
+      <p>Le stesse informazioni dell'informativa privacy, senza giri di parole.</p>
+    </div>
+    <div class="dati">
+      <div class="box rv">
+        <h3>Dove sono</h3>
+        <table class="tab">
+          <tr><td>Database e file</td><td>Supabase, Unione europea (Irlanda)</td></tr>
+          <tr><td>Applicazione</td><td>Vercel, funzioni eseguite nell'UE (Dublino)</td></tr>
+          <tr><td>Intelligenza artificiale</td><td>Anthropic: l'elaborazione può avvenire fuori dall'UE, con clausole contrattuali standard</td></tr>
+          <tr><td>Pagamenti</td><td>Stripe Payments Europe: conserviamo solo gli identificativi dell'abbonamento</td></tr>
+        </table>
+      </div>
+      <div class="box rv d1">
+        <h3>Cosa non facciamo</h3>
+        <table class="tab">
+          <tr><td>Clienti al tavolo</td><td>Nessun account, nessuna email o telefono</td></tr>
+          <tr><td>Allergie</td><td>Indicate al bartender: escludono le bevande, non vengono salvate né inviate all'AI</td></tr>
+          <tr><td>Indirizzo IP</td><td>Non salvato: solo un'impronta non reversibile, cancellata il giorno dopo</td></tr>
+          <tr><td>Fatture</td><td>Restano i dati letti, il file caricato non viene conservato</td></tr>
+        </table>
+        <p style="margin-top:16px;font-size:14px"><a href="https://app.ai-som.it/privacy" class="cop" style="font-weight:700">Leggi l'informativa completa →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREZZI ============ -->
+<section id="prezzi">
+  <div class="wrap">
+    <div class="shead c rv">
+      <span class="label">Prezzi</span>
+      <h2>Un piano. Tutto compreso.</h2>
+      <p>Sommelier, menù, carta, report e Marginalità in un solo abbonamento. Prezzi finali, senza IVA (regime forfettario).</p>
+    </div>
+    <div class="prezzi">
+      <article class="piano box rv" id="piano">
+        <div class="top">
+          <div><span class="label">Per ogni locale</span><h3 style="margin-top:4px">AI Som</h3></div>
+          <div class="periodo" role="group" aria-label="Periodo di fatturazione">
+            <button type="button" data-per="m" aria-pressed="false">Mensile</button>
+            <button type="button" data-per="a" class="on" aria-pressed="true">Annuale</button>
+          </div>
+        </div>
+        <div class="prezzo"><span class="v num" id="pv">390 €</span><span class="u" id="pu">l'anno</span></div>
+        <span class="risp" id="pr">Pari a 32,50 € al mese: due mesi gratis</span>
+        <ul>
+          <li>Sommelier AI sulla tua carta</li>
+          <li>Menù e carta in 8 lingue</li>
+          <li>Schede vino da disciplinare</li>
+          <li>Report vino e cantina ferma</li>
+          <li>Marginalità: food cost e prezzi</li>
+          <li>Fatture XML, .p7m, PDF e foto</li>
+          <li>Grafica con i colori del locale</li>
+          <li>Fino a 80 vini e bevande in carta</li>
+        </ul>
+        <div class="azioni">
+          <a href="https://app.ai-som.it/prova" class="btn">Prova gratis <span class="fr">→</span></a>
+          <a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn filo">Parla con noi</a>
+        </div>
+        <p class="fine">Rinnovo automatico, disdici quando vuoi. Le variazioni di prezzo sono comunicate almeno 30 giorni prima del rinnovo.</p>
+      </article>
+      <article class="gruppi box rv d1">
+        <span class="label">Gruppi e catene</span>
+        <h3>Più sedi? Parliamone.</h3>
+        <p>Stiamo disegnando il piano per chi vuole AI Som su tutti i suoi locali, con una gestione unica.</p>
+        <p class="onesto">Oggi ogni account gestisce un locale e non ci sono collegamenti alla cassa o al gestionale. Se ti servono, raccontaci come lavori: decidiamo insieme le priorità.</p>
+        <a href="mailto:info@ai-som.it?subject=AI%20Som%20per%20pi%C3%B9%20sedi" class="btn nero">Scrivici <span class="fr">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVVIO ============ -->
+<section id="avvio" class="alt">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="label">Avvio</span>
+      <h2>Online in un pomeriggio. Nessuna competenza tecnica.</h2>
+    </div>
+    <div class="passi box rv">
+      <div class="ps"><h3>Carichi menù e carta</h3><p>PDF, foto, Excel o il link del QR che hai già. L'AI struttura tutto e propone gli allergeni, che confermi tu.</p></div>
+      <div class="ps"><h3>Metti il QR sui tavoli</h3><p>Con il tuo logo e i tuoi colori, oppure su un iPad in sala. Il cliente non scarica nulla.</p></div>
+      <div class="ps"><h3>Misuri e correggi</h3><p>Report del vino, segnalazioni dei clienti e prezzi calcolati da Marginalità, nello stesso pannello.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="shead c rv"><span class="label">Domande frequenti</span><h2>Prima di decidere.</h2></div>
+    <div class="faq rv" id="faqlist"></div>
+  </div>
+</section>
+
+<!-- ============ CHIUSURA ============ -->
+<section style="padding:0 0 112px">
+  <div class="wrap">
+    <div class="finale box rv">
+      <h2>Il prossimo sabato sera, un sommelier a ogni tavolo.</h2>
+      <p>Prova AI Som sul tuo menù e sulla tua carta. Se preferisci, te lo mostriamo in una call.</p>
+      <div class="cta">
+        <a href="https://app.ai-som.it/prova" class="btn">Prova gratis <span class="fr">→</span></a>
+        <a href="https://cal.eu/ai-som" target="_blank" rel="noopener" class="btn nero">Prenota una demo</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<footer><div class="wrap">
-  AI <span class="cop">Som</span> · Il Sommelier Digitale · <a href="mailto:info@ai-som.it" class="cop">info@ai-som.it</a><br>
-  <a href="prova-sommelier.html">Sommelier digitale</a> · <a href="prova-margini.html">Margini: food cost e prezzi</a> · <a href="privacy.html">Privacy e cookie</a> · <a href="#" data-consenso-reset>Preferenze cookie</a><br>
-  <span>© 2026 AI Som · ai-som.it</span>
+<footer id="contatti"><div class="wrap">
+  <div class="cols">
+    <div><a href="#" class="logo" style="display:inline-block;color:var(--ink)">AI <span class="cop">Som</span></a><p style="margin-top:10px;max-width:320px">La piattaforma per vendere più vino e prezzare ogni piatto sui costi veri.</p><a href="mailto:info@ai-som.it" class="cop" style="margin-top:8px;font-weight:700">info@ai-som.it</a></div>
+    <div><h4>Prodotto</h4><a href="#moduli">Piattaforma</a><a href="#marginalita">Marginalità</a><a href="#prezzi">Prezzi</a><a href="https://app.ai-som.it/login">Accedi</a></div>
+    <div><h4>Per chi</h4><a href="per-bar.html">Bar e cocktail bar</a><a href="per-produttori.html">Produttori</a><a href="prova-sommelier.html">Demo sommelier</a><a href="https://app.ai-som.it/margini/demo">Demo Marginalità</a></div>
+    <div><h4>Legale</h4><a href="privacy.html">Privacy e cookie del sito</a><a href="https://app.ai-som.it/privacy">Informativa del servizio</a><a href="https://app.ai-som.it/termini">Termini del servizio</a><a href="#" data-consenso-reset>Preferenze cookie</a></div>
+  </div>
+  <div class="legal">© 2026 AI Som è un servizio di Oluvida di Tinti Marco · P. IVA 02075290474 · Larciano (PT)</div>
 </div></footer>
-<script src="widget/demo-sommelier.js" defer></script>
 
 <script>
-/* NAV */
-var burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
-burger.onclick=function(){drawer.classList.toggle('open')};
-drawer.querySelectorAll('a').forEach(function(a){a.onclick=function(){drawer.classList.remove('open')}});
-
-/* TABS */
-document.querySelectorAll('#tabs .tab').forEach(function(t){t.onclick=function(){
-  document.querySelectorAll('#tabs .tab').forEach(function(x){x.classList.remove('active')});
-  document.querySelectorAll('.tabpane').forEach(function(x){x.classList.remove('active')});
-  t.classList.add('active');document.querySelector('.tabpane[data-p="'+t.dataset.t+'"]').classList.add('active');
-}});
-
-/* FAQ */
+/* ===== FAQ ===== */
 var FAQ=[
-["Quanto tempo ci vuole per attivare AI Som nel mio locale?","Dipende da quanto è lunga la carta: appena ci mandi menù e carta li carichiamo noi, configuriamo il widget con i tuoi colori e generiamo il QR. Nessuna competenza tecnica richiesta."],
-["Devo avere un sito web o WooCommerce?","No. Per ristoranti ed enoteche funziona tramite QR code: il cliente accede da smartphone senza scaricare nessuna app."],
-["Posso aggiornare la carta vini quando voglio?","Sì, in qualsiasi momento dal pannello admin. AI Som si aggiorna istantaneamente."],
-["Come funziona il supporto multilingua?","Il cliente sceglie la lingua e scrive la sua richiesta. AI Som risponde completamente in quella lingua: descrizioni e consigli di servizio."],
-["I dati dei clienti sono al sicuro?","AI Som non raccoglie dati personali. Le ricerche sono anonime e aggregate. Il ristoratore vede solo statistiche di utilizzo."],
-["Funziona anche senza connessione internet stabile?","Funziona con una normale connessione 4G. Per zone con connettività limitata valutiamo soluzioni ad hoc."],
-["Posso provarlo prima di decidere?","Sì: la demo del sommelier è qui sopra e quella di Marginalità è online. In una call ti mostriamo entrambi con i tuoi vini e il tuo menù prima di qualsiasi decisione."],
-["AI Som sostituisce il sommelier?","No, lo potenzia. Si occupa della consulenza di base liberando il personale per interazioni di valore più alto. Nei momenti di punta è indispensabile."],
-["Cos'è AI Som Margini?","Lo strumento che calcola quanto deve costare ogni piatto, vino, calice, cocktail o gelato per guadagnare quanto vuoi. Parte dai tuoi costi veri: fatture d'acquisto, bollette, personale, affitto o mutuo, macchinari. Si installa su computer e telefono e c'è una demo da provare subito."],
-["Devo inserire le fatture a mano?","No. Carichi l'XML della fattura elettronica (anche firmato .p7m), il PDF o una foto: lo strumento legge le righe, riconosce i prodotti e calcola il prezzo al chilo. Tu controlli e confermi. Se una riga non dice quanti chili sono, usa la media dei tuoi acquisti."],
-["E se nel menù ho piatti con nomi di fantasia?","Li spieghi tu: scegli gli ingredienti da un elenco di oltre 2.000 alimenti oppure scrivi in due parole cosa contiene il piatto, e l'AI propone ingredienti e grammature da controllare. Lo strumento ti avvisa di ogni piatto ancora senza ricetta."],
-["Va bene anche per gelaterie ed enoteche?","Sì. Marginalità lavora a ricette e porzioni (anche a peso, come il gelato) e gestisce bottiglie, calici e vendita da asporto con la sua IVA. AI Som consiglia vini anche al calice."]
+["Cosa comprende l'abbonamento?","Tutto AI Som: sommelier AI, menù e carta dei vini digitali in 8 lingue, schede vino, report, grafica con i colori del locale e Marginalità per food cost e prezzi. 39,90 € al mese o 390 € l'anno, prezzi finali senza IVA (regime forfettario)."],
+["Il sommelier può consigliare vini che non ho?","No. Sceglie solo tra i vini della tua carta, con i tuoi prezzi. Gli abbinamenti li calcola il codice; l'AI scrive le frasi della motivazione."],
+["Come gestite gli allergeni?","L'AI legge il menù e propone gli allergeni, ma nulla va online finché non li confermi tu, piatto per piatto. Le allergie indicate dai clienti al bartender servono solo a escludere le bevande non adatte: non vengono salvate né inviate all'AI."],
+["Dove sono conservati i dati?","Database e file sono nell'Unione europea (Irlanda) e le funzioni dell'applicazione girano nell'UE. Il servizio di intelligenza artificiale (Anthropic) può elaborare i dati fuori dall'UE, con le clausole contrattuali standard della Commissione europea. I dettagli sono nell'informativa."],
+["I miei clienti devono registrarsi o scaricare un'app?","No. Inquadrano il QR del tavolo e usano il menù dal browser. Non creano account e non lasciano email o telefono."],
+["Devo inserire le fatture a mano?","No. Carichi l'XML della fattura elettronica (anche firmato .p7m), il PDF o una foto: Marginalità legge le righe, riconosce i prodotti e calcola il prezzo al chilo. Tu controlli e confermi."],
+["Ho più locali: posso usare un solo account?","Oggi un account gestisce un locale. Il piano per gruppi e catene è in progettazione: scrivici a info@ai-som.it e raccontaci come lavori."],
+["Si collega alla mia cassa o al gestionale?","Non ancora. Se per te è un requisito, diccelo: è una delle priorità del piano per i gruppi."],
+["Posso disdire quando voglio?","Sì. L'abbonamento si rinnova in automatico e il rinnovo si può disdire in qualsiasi momento. Puoi anche esportare i tuoi dati e cancellare l'account."],
+["AI Som sostituisce il sommelier?","No, lo affianca. Si occupa del consiglio di base quando la sala è piena e lascia al personale il lavoro dove serve davvero una persona."]
 ];
-var faqEl=document.querySelector('div.faq'); /* l'id «faq» è anche sulla sezione: le domande vanno nel riquadro centrato */
-FAQ.forEach(function(f){
+var fl=document.getElementById('faqlist');
+FAQ.forEach(function(f,i){
   var d=document.createElement('div');d.className='qitem';
-  d.innerHTML='<button class="qq">'+f[0]+'<span class="pm">+</span></button><div class="qa"><p>'+f[1]+'</p></div>';
-  faqEl.appendChild(d);
-  var btn=d.querySelector('.qq'),a=d.querySelector('.qa');
-  btn.onclick=function(){var op=d.classList.contains('open');document.querySelectorAll('.qitem').forEach(function(x){x.classList.remove('open');x.querySelector('.qa').style.maxHeight=null});if(!op){d.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}};
+  d.innerHTML='<button class="qq" aria-expanded="false" aria-controls="qa'+i+'">'+f[0]+'<span class="pm" aria-hidden="true">›</span></button><div class="qa" id="qa'+i+'"><p>'+f[1]+'</p></div>';
+  fl.appendChild(d);
+  var b=d.querySelector('.qq'),a=d.querySelector('.qa');
+  b.onclick=function(){var op=d.classList.contains('open');document.querySelectorAll('.qitem').forEach(function(x){x.classList.remove('open');x.querySelector('.qa').style.maxHeight=null;x.querySelector('.qq').setAttribute('aria-expanded','false')});if(!op){d.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';b.setAttribute('aria-expanded','true')}};
 });
 
-/* ===== SCROLLYTELLING iPhone ===== */
-(function(){
-  var story=document.getElementById('story'); if(!story) return;
-  var scr=story.querySelector('.storyscroll'), screenEl=story.querySelector('.phonescreen');
-  var hEl=story.querySelector('.storyh'), pEl=story.querySelector('.storyp'), dots=story.querySelectorAll('.sd');
-  var STAGES=[
-    {h:"Il cliente sceglie i piatti dal menù",p:"Inquadra il QR al tavolo — nessuna app da scaricare."},
-    {h:"L'AI abbina il vino dalla tua carta",p:"Proposte reali, con il perché di ogni abbinamento."},
-    {h:"Nella sua lingua, per ogni cliente",p:"Il turista legge e sceglie in 8 lingue."}
-  ];
-  var cur=-1;
-  function tick(){
-    var total=story.offsetHeight-window.innerHeight; if(total<=0)return;
-    var prog=Math.min(1,Math.max(0,-story.getBoundingClientRect().top/total));
-    var range=(scr.clientHeight||0)-(screenEl.clientHeight||480);
-    if(range>0) scr.style.transform='translateY('+(-prog*range).toFixed(1)+'px)';
-    var s=Math.min(STAGES.length-1,Math.floor(prog*STAGES.length));
-    if(s!==cur){cur=s;hEl.style.opacity=0;pEl.style.opacity=0;setTimeout(function(){hEl.textContent=STAGES[s].h;pEl.textContent=STAGES[s].p;hEl.style.opacity=1;pEl.style.opacity=1},180);dots.forEach(function(d,i){d.classList.toggle('on',i===s)})}
-  }
-  var ticking=false;
-  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(function(){tick();ticking=false});ticking=true}},{passive:true});
-  window.addEventListener('resize',tick); window.addEventListener('load',tick); setTimeout(tick,300); tick();
-})();
+/* ===== NAV ===== */
+var nav=document.getElementById('nav'),bg=document.getElementById('burger'),dr=document.getElementById('drawer');
+bg.onclick=function(){var o=dr.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dr.classList.remove('open');bg.setAttribute('aria-expanded','false')})});
+addEventListener('scroll',function(){nav.classList.toggle('sc',scrollY>10)},{passive:true});
 
-/* ===== ANIMAZIONI SCROLL ===== */
-(function(){
-  var els=Array.prototype.slice.call(document.querySelectorAll('.card,.step,.shead,.solbox,.tabpane,.quote,.num,.actor,.offerc,.shot,.featrow,.phonewrap,.flagb'));
-  els.forEach(function(e){e.classList.add('reveal')});
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
-})();
+var riduci=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* COUNT-UP numeri */
-(function(){
-  function run(el){
-    var target=parseFloat(el.getAttribute('data-count'))||0,pre=el.getAttribute('data-pre')||'',suf=el.getAttribute('data-suf')||'',t0=null,dur=1500;
-    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);var v=Math.round(target*(0.5-Math.cos(p*Math.PI)/2));el.textContent=pre+v+suf;if(p<1)requestAnimationFrame(step)}
-    requestAnimationFrame(step);
-  }
-  var ns=document.querySelectorAll('[data-count]');
-  if(!('IntersectionObserver' in window)){return}
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target)}})},{threshold:.6});
-  ns.forEach(function(e){io.observe(e)});
-})();
+/* ===== COMPARSE E CONTATORI ===== */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-conta]').forEach(function(el){var fin=parseFloat(el.dataset.conta),pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=String(fin).indexOf('.')>-1?1:0;if(riduci)return;var t0=null;function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1300);k=1-Math.pow(1-k,3);el.textContent=pre+(fin*k).toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)})
+})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 
-/* GRAFICO cantina */
+/* ===== PANNELLO: voci della colonna ===== */
+(function(){var app=document.getElementById('app'),bt=app.querySelectorAll('aside button');
+  bt.forEach(function(b){b.addEventListener('click',function(){bt.forEach(function(x){x.classList.toggle('on',x===b)});
+    app.querySelectorAll('.modulo').forEach(function(m){m.classList.toggle('on',m.id==='m-'+b.dataset.m)})})})})();
+
+/* ===== INCLINAZIONE 3D AL PASSAGGIO DEL MOUSE ===== */
+if(!riduci&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.tilt,.piano').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='perspective(1100px) rotateX('+(-y*4).toFixed(2)+'deg) rotateY('+(x*5).toFixed(2)+'deg)'});
+    el.addEventListener('pointerleave',function(){el.style.transform=''});
+  });
+}
+
+/* ===== SCHERMATA MARGINALITÀ: si raddrizza mentre entra ===== */
+(function(){var s=document.getElementById('schermo');if(!s||riduci)return;var img=s.querySelector('img');
+  function up(){var r=s.getBoundingClientRect(),k=1-Math.min(1,Math.max(0,(r.top+r.height*.5-innerHeight*.5)/(innerHeight*.8)));
+    img.style.setProperty('--rx',(12*(1-k)).toFixed(2)+'deg');img.style.setProperty('--ry',(-9*(1-k)).toFixed(2)+'deg');img.style.setProperty('--rz',(1*(1-k)).toFixed(2)+'deg');img.style.setProperty('--sc',(.95+.05*k).toFixed(3))}
+  addEventListener('scroll',up,{passive:true});up()})();
+
+/* ===== PREZZO MENSILE / ANNUALE ===== */
+(function(){var bt=document.querySelectorAll('.periodo button'),v=document.getElementById('pv'),u=document.getElementById('pu'),r=document.getElementById('pr');
+  bt.forEach(function(b){b.onclick=function(){bt.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+    if(b.dataset.per==='a'){v.textContent='390 €';u.textContent="l'anno";r.textContent='Pari a 32,50 € al mese: due mesi gratis'}
+    else{v.textContent='39,90 €';u.textContent='al mese';r.textContent='Con l’annuale risparmi 88,80 €'}}})})();
+
+/* ===== RACCONTO DELLA PIATTAFORMA ===== */
 (function(){
-  var c=document.getElementById('cantina');if(!c||!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){c.querySelectorAll('.bar').forEach(function(b,i){setTimeout(function(){b.style.height=b.getAttribute('data-h')+'%'},i*90)});io.unobserve(c)}})},{threshold:.4});
-  io.observe(c);
+  var passi=[].slice.call(document.querySelectorAll('.passo')),ind=document.getElementById('indice'),sez=document.getElementById('piattaforma'),scorri=document.getElementById('scorri');
+  var nomi=['Inizio','Menù e carta','Sommelier AI','Schede vino','Marginalità','Report'];
+  passi.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',nomi[i]);if(i===0)b.className='on';
+    b.onclick=function(){var corsa=sez.offsetHeight-innerHeight;scrollTo({top:sez.offsetTop+corsa*(i+.5)/passi.length,behavior:riduci?'auto':'smooth'})};ind.appendChild(b)});
+  var bot=[].slice.call(ind.children),cur=0;
+  function mostra(i){if(i===cur)return;cur=i;passi.forEach(function(p,k){p.classList.toggle('on',k===i)});bot.forEach(function(b,k){b.classList.toggle('on',k===i)});scorri.style.opacity=i?0:1}
+  function leggi(){var r=sez.getBoundingClientRect(),corsa=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,corsa)));mostra(Math.min(passi.length-1,Math.floor(p*passi.length)))}
+  addEventListener('scroll',leggi,{passive:true});leggi();
+  // Scena 3D: senza WebGL o se il modulo non si carica resta la schermata statica.
+  var stage=document.getElementById('stage');
+  function senza3d(){stage.classList.add('no3d')}
+  try{var t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl'))){senza3d();return}}catch(e){senza3d();return}
+  document.fonts.ready.then(function(){return import('./js/scena-piattaforma.js')}).then(function(m){
+    if(!m.avviaScena({canvas:document.getElementById('scena3d'),sezione:sez}))senza3d();
+  }).catch(senza3d);
 })();
 </script>
 </body>

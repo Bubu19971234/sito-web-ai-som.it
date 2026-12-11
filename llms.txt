@@ -1,21 +1,31 @@
 # AI Som
 
-> AI Som fa due strumenti per ristoranti, pizzerie, bar, enoteche e gelaterie italiane: un sommelier digitale nel menù QR e Margini, il calcolo del food cost e del prezzo giusto di ogni piatto.
+> AI Som è la piattaforma per ristoranti, pizzerie, bar, enoteche e gelaterie italiane: menù e carta dei vini digitali in 8 lingue, un sommelier AI che consiglia solo i vini della carta del locale, e Marginalità per il food cost e il prezzo giusto di ogni piatto. Un solo abbonamento.
 
-## AI Som · sommelier digitale
-- Il cliente inquadra il QR del tavolo, indica cosa mangia e riceve consigli scelti solo tra i vini della carta del locale, con i prezzi del locale.
+## Piano e prezzi
+- Un solo piano in vendita: AI Som, 39,90 € al mese oppure 390 € l'anno, prezzi finali senza IVA (regime forfettario). Comprende Marginalità.
+- Fino a 80 vini e bevande in carta. Rinnovo automatico, disdetta in qualsiasi momento.
+- Prova gratuita: https://app.ai-som.it/prova
+- Gruppi e catene con più sedi: piano in progettazione. Oggi un account gestisce un locale e non ci sono collegamenti a casse o gestionali. Contatto: info@ai-som.it
+
+## Sommelier AI e menù digitale
+- Il cliente inquadra il QR del tavolo, indica cosa mangia e riceve tre vini scelti solo tra quelli della carta del locale, con i prezzi del locale.
 - Lingue: italiano, inglese, spagnolo, francese, tedesco, russo, cinese, arabo.
-- Menù digitale con allergeni confermati dal ristoratore piatto per piatto; nessuna app da installare.
-- Report per il ristoratore: vini cercati, scelti, ignorati.
-- Prezzo: 39,90 € al mese oppure 390 € l'anno, prezzi finali senza IVA. Prova gratuita: https://ai-som-saas.vercel.app/prova
-- Pagina: https://www.ai-som.it/prova-sommelier.html
+- Menù letto dall'AI da PDF, foto o link; allergeni confermati dal ristoratore piatto per piatto. Nessuna app da installare per il cliente.
+- Schede vino basate sui disciplinari ufficiali; aromi solo se verificati.
+- Report per il ristoratore: vini cercati, scelti, ignorati; segnalazioni dei clienti.
+- Demo: https://www.ai-som.it/prova-sommelier.html
 
-## AI Som Margini · food cost e prezzi
-- Calcola, dai costi fissi del locale e dal margine desiderato, il food cost massimo, il prezzo minimo (sotto il quale si perde) e il prezzo consigliato di ogni piatto, bevanda, calice o gelato.
+## Marginalità (food cost e prezzi)
+- Dai costi fissi del locale e dal margine desiderato calcola food cost massimo, prezzo minimo e prezzo consigliato di ogni piatto, bevanda, calice o gelato.
 - Legge fatture elettroniche XML (anche .p7m), PDF e foto; bollette, affitto, personale.
-- Prezzo: 600 € l'anno oppure 59 € al mese, prezzi finali senza IVA.
-- Pagina con calcolatore di prova: https://www.ai-som.it/prova-margini.html
+- Demo: https://app.ai-som.it/margini/demo
+
+## Dati
+- Database nell'Unione europea (Irlanda). L'elaborazione AI (Anthropic) può avvenire fuori dall'UE con clausole contrattuali standard.
+- Informativa: https://app.ai-som.it/privacy
 
 ## Contatti
 - Email: info@ai-som.it
 - Sito: https://www.ai-som.it/
+- AI Som è un servizio di Oluvida di Tinti Marco, P. IVA 02075290474.
